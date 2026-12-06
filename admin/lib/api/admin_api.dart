@@ -79,6 +79,14 @@ class AdminApi {
     return body['teams'] as List<dynamic>? ?? teams;
   }
 
+  /// Pull IPL squads from Wikipedia (free). Does not publish — review then Publish.
+  Future<Map<String, dynamic>> syncIplTeams({int? seasonYear}) async {
+    final path = seasonYear == null
+        ? '/api/admin/catalog/ipl-teams/sync'
+        : '/api/admin/catalog/ipl-teams/sync?year=$seasonYear';
+    return _post(path, const {});
+  }
+
   Future<List<dynamic>> saveVenues(List<dynamic> venues) async {
     final body = await _put('/api/admin/catalog/venues', {
       'venues': venues,

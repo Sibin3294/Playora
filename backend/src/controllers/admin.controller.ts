@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import * as adminService from '../services/admin.service';
 import * as catalogService from '../services/catalog.service';
+import * as iplSyncService from '../services/iplSync.service';
 import { asyncHandler } from '../middleware/asyncHandler';
 import { AppError } from '../errors/AppError';
 
@@ -86,6 +87,22 @@ export const replaceIplTeams = asyncHandler(
     res.json({ teams: saved });
   },
 );
+
+/** Preview sync from Wikipedia — does not publish until admin PUTs ipl-teams. */
+export const syncIplTeams = asyncHandler(async (req: Request, res: Response) => {
+  const yearRaw = req.query.year ?? req.body?.year;
+  const seasonYear =
+    yearRaw === undefined || yearRaw === null || yearRaw === ''
+      ? undefined
+      : Number(yearRaw);
+  if (seasonYear !== undefined && !Number.isFinite(seasonYear)) {
+    throw new AppError(400, 'year must be a number.');
+  }
+  const result = await iplSyncService.syncIplTeamsFromWikipedia({
+    seasonYear,
+  });
+  res.json(result);
+});
 
 export const replaceVenues = asyncHandler(
   async (req: Request, res: Response) => {

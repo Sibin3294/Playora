@@ -48,6 +48,11 @@ class GameCatalog {
 
   static List<GameCategory>? _apiCategories;
 
+  /// Hub categories kept in seed/API but hidden from players until ready.
+  static const hiddenCategoryIds = <String>{
+    'puzzles',
+  };
+
   static const seedCategories = <GameCategory>[
     GameCategory(
       id: 'number',
@@ -111,8 +116,13 @@ class GameCatalog {
     ),
   ];
 
-  static List<GameCategory> get categories =>
-      _apiCategories ?? seedCategories;
+  static List<GameCategory> get categories {
+    final all = _apiCategories ?? seedCategories;
+    return [
+      for (final category in all)
+        if (!hiddenCategoryIds.contains(category.id)) category,
+    ];
+  }
 
   static void applyCategories(List<GameCategory> categories) {
     _apiCategories = List<GameCategory>.unmodifiable(categories);

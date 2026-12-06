@@ -15,6 +15,7 @@ router.put('/catalog/hunt-levels', adminController.replaceHuntLevels);
 router.put('/catalog/trump-config', adminController.replaceTrumpConfig);
 router.put('/catalog/national-teams', adminController.replaceNationalTeams);
 router.put('/catalog/ipl-teams', adminController.replaceIplTeams);
+router.post('/catalog/ipl-teams/sync', adminController.syncIplTeams);
 router.put('/catalog/venues', adminController.replaceVenues);
 
 export default router;

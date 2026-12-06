@@ -26,6 +26,7 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
   List<Map<String, dynamic>> _ipl = [];
   bool _loading = true;
   bool _saving = false;
+  bool _syncing = false;
   String? _error;
   String? _message;
 
@@ -33,6 +34,9 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
   void initState() {
     super.initState();
     _tabs = TabController(length: 2, vsync: this);
+    _tabs.addListener(() {
+      if (!_tabs.indexIsChanging) setState(() {});
+    });
     _load();
   }
 
@@ -91,6 +95,38 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
       setState(() {
         _error = error.toString();
         _loading = false;
+      });
+    }
+  }
+
+  Future<void> _syncIplFromWikipedia() async {
+    setState(() {
+      _syncing = true;
+      _error = null;
+      _message = null;
+    });
+    try {
+      final result = await AdminSession.instance.api.syncIplTeams();
+      final teams = result['teams'] as List<dynamic>? ?? const [];
+      final summary = result['summary'] as Map<String, dynamic>? ?? const {};
+      final year = result['seasonYear'];
+      if (!mounted) return;
+      setState(() {
+        _ipl = [
+          for (final item in teams) _copyTeam(item as Map<String, dynamic>),
+        ];
+        _tabs.animateTo(1);
+        _syncing = false;
+        _message =
+            'Synced IPL $year from Wikipedia — ${summary['players'] ?? teams.length} players '
+            '(${summary['keptRatings'] ?? 0} ratings kept, ${summary['newPlayers'] ?? 0} new). '
+            'Review, then tap Publish.';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error.toString();
+        _syncing = false;
       });
     }
   }
@@ -459,8 +495,24 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
                 label: const Text('Add team'),
               ),
               const SizedBox(width: 8),
+              if (_tabs.index == 1) ...[
+                OutlinedButton.icon(
+                  onPressed: _loading || _saving || _syncing
+                      ? null
+                      : _syncIplFromWikipedia,
+                  icon: _syncing
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.sync_rounded),
+                  label: Text(_syncing ? 'Syncing…' : 'Sync Wikipedia'),
+                ),
+                const SizedBox(width: 8),
+              ],
               FilledButton.icon(
-                onPressed: _loading || _saving ? null : _publish,
+                onPressed: _loading || _saving || _syncing ? null : _publish,
                 icon: const Icon(Icons.publish_rounded),
                 label: Text(_saving ? 'Publishing…' : 'Publish'),
               ),

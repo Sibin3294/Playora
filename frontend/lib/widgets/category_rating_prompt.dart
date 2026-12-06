@@ -162,7 +162,7 @@ class CategoryStarsRow extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           summary.hasRatings
-              ? '${avg.toStringAsFixed(1)} (${summary.count})'
+              ? '${avg.toStringAsFixed(1)} avg · ${summary.count}'
               : 'No ratings yet',
           style: TextStyle(
             color: summary.hasRatings ? accent : GameColors.mute,

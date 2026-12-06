@@ -303,6 +303,31 @@ class GameApi {
     return body['catalog'] as Map<String, dynamic>? ?? body;
   }
 
+  Future<List<Map<String, dynamic>>> fetchRatingSummaries() async {
+    final body = await _send('GET', '/api/ratings/summary');
+    final raw = body['summaries'] as List<dynamic>? ?? const [];
+    return [
+      for (final item in raw)
+        if (item is Map<String, dynamic>) item,
+    ];
+  }
+
+  Future<Map<String, dynamic>> fetchCategoryRatings(String categoryId) {
+    return _send('GET', '/api/ratings/$categoryId');
+  }
+
+  Future<Map<String, dynamic>> submitCategoryRating({
+    required String categoryId,
+    required String playerId,
+    required int stars,
+  }) {
+    return _post('/api/ratings', {
+      'categoryId': categoryId,
+      'playerId': playerId,
+      'stars': stars,
+    });
+  }
+
   Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> json) {
     return _send('POST', path, json);
   }

@@ -6,6 +6,7 @@ import 'package:guess_game/intro/first_run_store.dart';
 import 'package:guess_game/ratings/category_ratings.dart';
 import 'package:guess_game/game/hunt_archive.dart';
 import 'package:guess_game/screens/category_games_screen.dart';
+import 'package:guess_game/screens/category_ratings_screen.dart';
 import 'package:guess_game/screens/history_screen.dart';
 import 'package:guess_game/screens/profile_screen.dart';
 import 'package:guess_game/theme/game_theme.dart';
@@ -270,9 +271,20 @@ class _CategoryTile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    CategoryStarsRow(
-                      summary: rating,
-                      accent: category.accent,
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          CategoryRatingsScreen.route(category),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: CategoryStarsRow(
+                          summary: rating,
+                          accent: category.accent,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(

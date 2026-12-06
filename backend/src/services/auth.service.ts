@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { Player, type PlayerDocument } from '../models/player.model';
+import { Game } from '../models/game.model';
 import { AppError } from '../errors/AppError';
 import { JWT_EXPIRES_IN, JWT_SECRET } from '../config/auth';
 
@@ -128,4 +129,15 @@ export async function changePassword(
 
   player.passwordHash = await bcrypt.hash(newPassword, 10);
   await player.save();
+}
+
+export async function deleteAccount(playerId: string): Promise<void> {
+  const player = await Player.findById(playerId);
+  if (!player) throw new AppError(404, 'Player not found.');
+  if (!player.email) {
+    throw new AppError(400, 'Only registered accounts can be deleted here.');
+  }
+
+  await Game.deleteMany({ playerId: player._id });
+  await Player.deleteOne({ _id: player._id });
 }

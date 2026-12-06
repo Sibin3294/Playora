@@ -13,6 +13,7 @@ import 'package:guess_game/widgets/category_rating_prompt.dart';
 import 'package:guess_game/widgets/feature_tip.dart';
 import 'package:guess_game/widgets/first_run_intro.dart';
 import 'package:guess_game/widgets/game_background.dart';
+import 'package:guess_game/widgets/hub_drawer.dart';
 
 class HubScreen extends StatefulWidget {
   const HubScreen({super.key});
@@ -70,9 +71,10 @@ class _HubScreenState extends State<HubScreen> {
     return GameBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        drawer: const HubDrawer(),
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: ListenableBuilder(
               listenable: GameSession.instance,
               builder: (context, _) {
@@ -85,6 +87,19 @@ class _HubScreenState extends State<HubScreen> {
                   children: [
                     Row(
                       children: [
+                        Builder(
+                          builder: (context) {
+                            return IconButton(
+                              tooltip: 'Menu',
+                              onPressed: () =>
+                                  Scaffold.of(context).openDrawer(),
+                              icon: const Icon(
+                                Icons.menu_rounded,
+                                color: GameColors.cyan,
+                              ),
+                            );
+                          },
+                        ),
                         Text(
                           AppBrand.hubEyebrow,
                           style: hudLabelStyle(color: GameColors.cyan, size: 12),

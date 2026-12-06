@@ -9,5 +9,6 @@ router.post('/login', authController.login);
 router.get('/me', requireAuth, authController.me);
 router.patch('/me', requireAuth, authController.updateMe);
 router.post('/me/password', requireAuth, authController.changePassword);
+router.delete('/me', requireAuth, authController.deleteMe);
 
 export default router;

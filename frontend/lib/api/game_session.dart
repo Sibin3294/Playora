@@ -217,6 +217,20 @@ class GameSession extends ChangeNotifier {
     }
   }
 
+  /// Permanently deletes a registered account on the server, then clears local session.
+  Future<void> deleteAccount() async {
+    if (!isLoggedIn) {
+      throw ApiException('Sign in to delete your account.');
+    }
+    await api.deleteAccount();
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove('authToken');
+    await preferences.remove('playerId');
+    await logout(silent: true);
+    lastError = null;
+    notifyListeners();
+  }
+
   Future<void> selectLevel(HuntLevel level) async {
     final progress = PlayerProgress.instance;
     if (!progress.isUnlocked(level)) return;

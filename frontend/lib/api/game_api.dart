@@ -157,6 +157,10 @@ class GameApi {
     });
   }
 
+  Future<void> deleteAccount() async {
+    await _send('DELETE', '/api/auth/me');
+  }
+
   Future<PlayerSnapshot> upsertPlayer(String deviceId) async {
     final body = await _post('/api/players', {'deviceId': deviceId});
     return _player(body['player'] as Map<String, dynamic>);
@@ -324,6 +328,10 @@ class GameApi {
         case 'PATCH':
           response = await _client
               .patch(uri, headers: headers, body: jsonEncode(json))
+              .timeout(const Duration(seconds: 8));
+        case 'DELETE':
+          response = await _client
+              .delete(uri, headers: headers)
               .timeout(const Duration(seconds: 8));
         default:
           response = await _client

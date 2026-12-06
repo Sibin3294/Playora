@@ -36,3 +36,9 @@ export const changePassword = asyncHandler(async (req: AuthedRequest, res) => {
   await authService.changePassword(req.playerId, req.body);
   res.json({ ok: true });
 });
+
+export const deleteMe = asyncHandler(async (req: AuthedRequest, res) => {
+  if (!req.playerId) throw new AppError(401, 'Login required.');
+  await authService.deleteAccount(req.playerId);
+  res.json({ ok: true });
+});

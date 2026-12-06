@@ -3,6 +3,7 @@ import 'package:playora_admin/screens/categories_screen.dart';
 import 'package:playora_admin/screens/dashboard_screen.dart';
 import 'package:playora_admin/screens/puzzles_screen.dart';
 import 'package:playora_admin/screens/sports_rosters_screen.dart';
+import 'package:playora_admin/screens/users_screen.dart';
 import 'package:playora_admin/session/admin_session.dart';
 import 'package:playora_admin/theme/admin_theme.dart';
 
@@ -18,6 +19,7 @@ class _ShellScreenState extends State<ShellScreen> {
 
   static const _pages = [
     DashboardScreen(),
+    UsersScreen(),
     SportsRostersScreen(),
     PuzzlesScreen(),
     CategoriesScreen(),
@@ -25,6 +27,7 @@ class _ShellScreenState extends State<ShellScreen> {
 
   static const _labels = [
     'Overview',
+    'Users',
     'Sports',
     'Puzzles',
     'Categories',
@@ -71,6 +74,11 @@ class _ShellScreenState extends State<ShellScreen> {
           icon: Icon(Icons.dashboard_outlined),
           selectedIcon: Icon(Icons.dashboard_rounded),
           label: Text('Overview'),
+        ),
+        NavigationRailDestination(
+          icon: Icon(Icons.people_outline_rounded),
+          selectedIcon: Icon(Icons.people_rounded),
+          label: Text('Users'),
         ),
         NavigationRailDestination(
           icon: Icon(Icons.sports_cricket_outlined),

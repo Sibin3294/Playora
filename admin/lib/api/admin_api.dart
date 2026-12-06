@@ -46,6 +46,33 @@ class AdminApi {
     return body['overview'] as Map<String, dynamic>? ?? {};
   }
 
+  Future<Map<String, dynamic>> listUsers({
+    String? q,
+    String kind = 'all',
+  }) async {
+    final params = <String, String>{
+      'kind': kind,
+      if (q != null && q.trim().isNotEmpty) 'q': q.trim(),
+    };
+    final query = params.entries
+        .map((e) =>
+            '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}')
+        .join('&');
+    return _get('/api/admin/users?$query');
+  }
+
+  Future<Map<String, dynamic>> updateUser(
+    String userId,
+    Map<String, dynamic> payload,
+  ) async {
+    final body = await _patch('/api/admin/users/$userId', payload);
+    return body['user'] as Map<String, dynamic>? ?? {};
+  }
+
+  Future<void> deleteUser(String userId) async {
+    await _delete('/api/admin/users/$userId');
+  }
+
   Future<Map<String, dynamic>> catalog() async {
     final body = await _get('/api/admin/catalog');
     return body['catalog'] as Map<String, dynamic>? ?? {};
@@ -120,6 +147,23 @@ class AdminApi {
       headers: _headers,
       body: jsonEncode(payload),
     );
+    return _decode(response);
+  }
+
+  Future<Map<String, dynamic>> _patch(
+    String path,
+    Map<String, dynamic> payload,
+  ) async {
+    final response = await _client.patch(
+      _uri(path),
+      headers: _headers,
+      body: jsonEncode(payload),
+    );
+    return _decode(response);
+  }
+
+  Future<Map<String, dynamic>> _delete(String path) async {
+    final response = await _client.delete(_uri(path), headers: _headers);
     return _decode(response);
   }
 

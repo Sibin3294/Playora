@@ -104,6 +104,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   value: '${counts['iplTeams'] ?? 0}',
                 ),
                 _StatCard(label: 'Venues', value: '${counts['venues'] ?? 0}'),
+                _StatCard(label: 'Users', value: '${counts['users'] ?? 0}'),
+                _StatCard(
+                  label: 'Accounts',
+                  value: '${counts['accounts'] ?? 0}',
+                ),
+                _StatCard(label: 'Guests', value: '${counts['guests'] ?? 0}'),
               ],
             ),
           const SizedBox(height: 28),

@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import * as adminService from '../services/admin.service';
+import * as adminUsersService from '../services/adminUsers.service';
 import * as catalogService from '../services/catalog.service';
 import * as iplSyncService from '../services/iplSync.service';
 import { asyncHandler } from '../middleware/asyncHandler';
@@ -15,7 +16,26 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const overview = asyncHandler(async (_req: Request, res: Response) => {
-  res.json({ overview: adminService.overview() });
+  res.json({ overview: await adminService.overview() });
+});
+
+export const listUsers = asyncHandler(async (req: Request, res: Response) => {
+  const result = await adminUsersService.listUsers({
+    q: req.query.q as string | undefined,
+    kind: req.query.kind as string | undefined,
+    limit: req.query.limit ? Number(req.query.limit) : undefined,
+  });
+  res.json(result);
+});
+
+export const updateUser = asyncHandler(async (req: Request, res: Response) => {
+  const user = await adminUsersService.updateUser(req.params.userId, req.body);
+  res.json({ user });
+});
+
+export const deleteUser = asyncHandler(async (req: Request, res: Response) => {
+  await adminUsersService.deleteUser(req.params.userId);
+  res.json({ ok: true });
 });
 
 export const getCatalog = asyncHandler(async (_req: Request, res: Response) => {

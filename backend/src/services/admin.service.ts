@@ -7,6 +7,7 @@ import {
 } from '../config/admin';
 import { AppError } from '../errors/AppError';
 import * as catalogService from './catalog.service';
+import * as adminUsersService from './adminUsers.service';
 
 export function login(email: string, password: string) {
   const normalized = email.trim().toLowerCase();
@@ -27,7 +28,7 @@ export function login(email: string, password: string) {
   };
 }
 
-export function overview() {
+export async function overview() {
   const catalog = catalogService.getFullCatalog() as {
     huntLevels: unknown[];
     nationalTeams: unknown[];
@@ -43,6 +44,13 @@ export function overview() {
     0,
   );
 
+  let users = { total: 0, accounts: 0, guests: 0 };
+  try {
+    users = await adminUsersService.countUsers();
+  } catch {
+    // Mongo may be unavailable in local/dev; catalog overview still works.
+  }
+
   return {
     counts: {
       categories: catalog.hubCategories.length,
@@ -52,6 +60,9 @@ export function overview() {
       nationalTeams: catalog.nationalTeams.length,
       iplTeams: catalog.ipl.teams.length,
       venues: catalog.venues.length,
+      users: users.total,
+      accounts: users.accounts,
+      guests: users.guests,
     },
     adminEmail: ADMIN_EMAIL,
   };

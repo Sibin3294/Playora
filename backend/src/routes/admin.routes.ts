@@ -8,6 +8,9 @@ router.post('/login', adminController.login);
 
 router.use(requireAdmin);
 router.get('/overview', adminController.overview);
+router.get('/users', adminController.listUsers);
+router.patch('/users/:userId', adminController.updateUser);
+router.delete('/users/:userId', adminController.deleteUser);
 router.get('/catalog', adminController.getCatalog);
 router.put('/catalog/sports-face-puzzles', adminController.replaceSportsFacePuzzles);
 router.put('/catalog/hub-categories', adminController.replaceHubCategories);

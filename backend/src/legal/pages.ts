@@ -60,7 +60,7 @@ export const privacyHtml = shell(
   <h2>7. Security</h2>
   <p>We use industry-standard practices such as hashed passwords and authenticated API access. No method of transmission or storage is 100% secure.</p>
   <h2>8. Contact</h2>
-  <p>Email: <a href="mailto:support@playora.games">support@playora.games</a></p>
+  <p>Email: <a href="mailto:srjtechsupport@gmail.com">srjtechsupport@gmail.com</a></p>
   `,
 );
 
@@ -83,6 +83,6 @@ export const termsHtml = shell(
   <h2>7. Termination</h2>
   <p>You may stop using Playora and delete your account. We may suspend access for abuse or to protect the service.</p>
   <h2>8. Contact</h2>
-  <p>Email: <a href="mailto:support@playora.games">support@playora.games</a></p>
+  <p>Email: <a href="mailto:srjtechsupport@gmail.com">srjtechsupport@gmail.com</a></p>
   `,
 );

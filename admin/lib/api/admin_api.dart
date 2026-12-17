@@ -99,6 +99,11 @@ class AdminApi {
     return body['teams'] as List<dynamic>? ?? teams;
   }
 
+  /// Pull national T20 squads from Wikipedia (free). Does not publish.
+  Future<Map<String, dynamic>> syncNationalTeams() async {
+    return _post('/api/admin/catalog/national-teams/sync', const {});
+  }
+
   Future<List<dynamic>> saveIplTeams(List<dynamic> teams) async {
     final body = await _put('/api/admin/catalog/ipl-teams', {
       'teams': teams,

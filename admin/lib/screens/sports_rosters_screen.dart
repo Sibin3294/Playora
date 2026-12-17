@@ -160,6 +160,63 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
     );
   }
 
+  Future<void> _syncNationalFromWikipedia() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: AdminColors.panel,
+          title: const Text('Sync national teams'),
+          content: const Text(
+            'Pull current Wikipedia squads for IND, AUS, ENG, NZ, SA, and PAK, '
+            'keeping T20I players (up to 16 per side). Review ratings, then Publish.',
+            style: TextStyle(color: AdminColors.mute, height: 1.4),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Sync'),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() {
+      _syncing = true;
+      _error = null;
+      _message = null;
+    });
+    try {
+      final result = await AdminSession.instance.api.syncNationalTeams();
+      final teams = result['teams'] as List<dynamic>? ?? const [];
+      final summary = result['summary'] as Map<String, dynamic>? ?? const {};
+      if (!mounted) return;
+      setState(() {
+        _national = [
+          for (final item in teams) _copyTeam(item as Map<String, dynamic>),
+        ];
+        _tabs.animateTo(0);
+        _syncing = false;
+        _message =
+            'Synced national teams from Wikipedia — ${summary['players'] ?? teams.length} players '
+            '(${summary['withArchetypes'] ?? 0} curated, ${summary['inferred'] ?? 0} inferred). '
+            'Review, then tap Publish.';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error.toString();
+        _syncing = false;
+      });
+    }
+  }
+
   Future<void> _syncIplFromWikipedia() async {
     final seasonYear = await _pickIplSeasonYear();
     if (seasonYear == null || !mounted) return;
@@ -560,6 +617,22 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
                 label: const Text('Add team'),
               ),
               const SizedBox(width: 8),
+              if (_tabs.index == 0) ...[
+                OutlinedButton.icon(
+                  onPressed: _loading || _saving || _syncing
+                      ? null
+                      : _syncNationalFromWikipedia,
+                  icon: _syncing
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.sync_rounded),
+                  label: Text(_syncing ? 'Syncing…' : 'Sync Wikipedia'),
+                ),
+                const SizedBox(width: 8),
+              ],
               if (_tabs.index == 1) ...[
                 OutlinedButton.icon(
                   onPressed: _loading || _saving || _syncing

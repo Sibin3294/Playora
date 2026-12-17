@@ -3,6 +3,7 @@ import * as adminService from '../services/admin.service';
 import * as adminUsersService from '../services/adminUsers.service';
 import * as catalogService from '../services/catalog.service';
 import * as iplSyncService from '../services/iplSync.service';
+import * as nationalSyncService from '../services/nationalSync.service';
 import { asyncHandler } from '../middleware/asyncHandler';
 import { AppError } from '../errors/AppError';
 
@@ -123,6 +124,14 @@ export const syncIplTeams = asyncHandler(async (req: Request, res: Response) => 
   });
   res.json(result);
 });
+
+/** Preview national T20 squads from Wikipedia — does not publish until PUT. */
+export const syncNationalTeams = asyncHandler(
+  async (_req: Request, res: Response) => {
+    const result = await nationalSyncService.syncNationalTeamsFromWikipedia();
+    res.json(result);
+  },
+);
 
 export const replaceVenues = asyncHandler(
   async (req: Request, res: Response) => {

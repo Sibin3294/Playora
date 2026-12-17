@@ -18,6 +18,12 @@ type PlayerArchetype = {
 
 let archetypesByName: Map<string, PlayerArchetype> | null = null;
 
+export function lookupPlayerArchetype(
+  name: string,
+): PlayerArchetype | undefined {
+  return loadPlayerArchetypes().get(normalizeName(name));
+}
+
 function loadPlayerArchetypes(): Map<string, PlayerArchetype> {
   if (archetypesByName) return archetypesByName;
   const candidates = [
@@ -186,7 +192,7 @@ function stripTags(html: string): string {
     .trim();
 }
 
-function normalizeName(name: string): string {
+export function normalizeName(name: string): string {
   return name
     .toLowerCase()
     .normalize('NFKD')
@@ -267,7 +273,7 @@ export function inferRoles(
   return ['batter', 'middleOrder'];
 }
 
-function defaultRatings(roles: string[]): {
+export function defaultRatings(roles: string[]): {
   batRating: number;
   bowlRating: number;
   fieldRating: number;

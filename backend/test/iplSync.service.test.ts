@@ -2,8 +2,19 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   candidateSeasonYears,
+  inferOverseas,
   parseSquadHtml,
 } from '../src/services/iplSync.service.ts';
+
+describe('inferOverseas', () => {
+  it('marks Wikipedia Overseas notes and non-India nationalities', () => {
+    assert.equal(inferOverseas('New Zealand', 'Overseas'), true);
+    assert.equal(inferOverseas('South Africa', ''), true);
+    assert.equal(inferOverseas('India', ''), false);
+    assert.equal(inferOverseas('India', 'Captain'), false);
+    assert.equal(inferOverseas('', ''), false);
+  });
+});
 
 describe('candidateSeasonYears', () => {
   it('prefers the completed season after mid-year, not empty next-year stubs', () => {

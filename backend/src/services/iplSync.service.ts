@@ -443,6 +443,15 @@ async function fetchFranchiseSquad(
   );
 }
 
+/** Domestic = India. Prefer Wikipedia "Overseas" notes; never trust stale catalog flags. */
+export function inferOverseas(nationality: string, notes: string): boolean {
+  if (/overseas/i.test(notes)) return true;
+  const nat = normalizeName(nationality);
+  if (!nat) return false;
+  if (nat === 'india' || /(^|\s)india(\s|$)/.test(nat)) return false;
+  return true;
+}
+
 function mergePlayer(
   teamId: string,
   raw: {
@@ -457,10 +466,8 @@ function mergePlayer(
   const roles = inferRoles(raw.bowlStyle, raw.notes);
   const defaults = defaultRatings(roles);
   const existing = existingByName.get(normalizeName(raw.name));
-  const isOverseas =
-    /overseas/i.test(raw.notes) ||
-    (raw.nationality.length > 0 &&
-      !/^india$/i.test(raw.nationality.trim()));
+  // Always refresh overseas from Wikipedia — old catalog flags were often wrong.
+  const isOverseas = inferOverseas(raw.nationality, raw.notes);
 
   if (existing) {
     counters.keptRatings += 1;
@@ -475,10 +482,7 @@ function mergePlayer(
       batRating: Number(existing.batRating ?? defaults.batRating),
       bowlRating: Number(existing.bowlRating ?? defaults.bowlRating),
       fieldRating: Number(existing.fieldRating ?? defaults.fieldRating),
-      isOverseas:
-        typeof existing.isOverseas === 'boolean'
-          ? existing.isOverseas
-          : isOverseas,
+      isOverseas,
     };
   }
 

@@ -13,6 +13,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController(text: 'admin@playora.local');
   final _password = TextEditingController(text: 'playora-admin');
   bool _busy = false;
+  bool _obscurePassword = true;
   String? _error;
 
   @override
@@ -86,9 +87,29 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _password,
-                    obscureText: true,
+                    obscureText: _obscurePassword,
                     onSubmitted: (_) => _busy ? null : _submit(),
-                    decoration: const InputDecoration(labelText: 'Password'),
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      suffixIcon: IconButton(
+                        tooltip: _obscurePassword
+                            ? 'Show password'
+                            : 'Hide password',
+                        onPressed: _busy
+                            ? null
+                            : () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: AdminColors.mute,
+                        ),
+                      ),
+                    ),
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: 12),

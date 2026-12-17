@@ -109,7 +109,7 @@ class StreakDayScreen extends StatelessWidget {
                       Text(
                         _body,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.mute,
                           height: 1.4,
                           fontSize: 15,

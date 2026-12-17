@@ -99,14 +99,79 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
     }
   }
 
+  Future<int?> _pickIplSeasonYear() async {
+    final now = DateTime.now().toUtc().year;
+    // Prefer completed/current season; avoid empty next-year stubs by default.
+    final month = DateTime.now().toUtc().month;
+    final autoYear = month >= 6 ? now : (month >= 3 ? now : now - 1);
+    final options = <int>{
+      autoYear,
+      now,
+      now - 1,
+      now - 2,
+      now + 1,
+    }.toList()
+      ..sort((a, b) => b.compareTo(a));
+
+    return showDialog<int>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: AdminColors.panel,
+          title: const Text('Sync IPL from Wikipedia'),
+          content: SizedBox(
+            width: 360,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Pick the season year. Auto uses the latest Wikipedia squad '
+                  'table (empty next-year stubs are skipped).',
+                  style: TextStyle(color: AdminColors.mute, height: 1.4),
+                ),
+                const SizedBox(height: 14),
+                for (final year in options)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      year == autoYear ? '$year (recommended)' : '$year',
+                      style: const TextStyle(
+                        color: AdminColors.text,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    trailing: year == autoYear
+                        ? const Icon(Icons.star_rounded, color: AdminColors.accent)
+                        : null,
+                    onTap: () => Navigator.pop(context, year),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Future<void> _syncIplFromWikipedia() async {
+    final seasonYear = await _pickIplSeasonYear();
+    if (seasonYear == null || !mounted) return;
+
     setState(() {
       _syncing = true;
       _error = null;
       _message = null;
     });
     try {
-      final result = await AdminSession.instance.api.syncIplTeams();
+      final result =
+          await AdminSession.instance.api.syncIplTeams(seasonYear: seasonYear);
       final teams = result['teams'] as List<dynamic>? ?? const [];
       final summary = result['summary'] as Map<String, dynamic>? ?? const {};
       final year = result['seasonYear'];

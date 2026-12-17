@@ -33,7 +33,7 @@ class _HubScreenState extends State<HubScreen> {
       maybeShowFirstRunIntro(
         context,
         id: FirstRunStore.hubWelcomeId,
-        pages: const [
+        pages: [
           FirstRunPage(
             title: 'WELCOME TO PLAYORA',
             body:
@@ -94,16 +94,16 @@ class _HubScreenState extends State<HubScreen> {
                               tooltip: 'Menu',
                               onPressed: () =>
                                   Scaffold.of(context).openDrawer(),
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.menu_rounded,
-                                color: GameColors.cyan,
+                                color: GameColors.readable(GameColors.cyan),
                               ),
                             );
                           },
                         ),
                         Text(
                           AppBrand.hubEyebrow,
-                          style: hudLabelStyle(color: GameColors.cyan, size: 12),
+                          style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 12),
                         ),
                         const Spacer(),
                         ListenableBuilder(
@@ -121,9 +121,9 @@ class _HubScreenState extends State<HubScreen> {
                                 label: Text('$count'),
                                 backgroundColor: GameColors.gold,
                                 textColor: const Color(0xFF071018),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.history_rounded,
-                                  color: GameColors.cyan,
+                                  color: GameColors.readable(GameColors.cyan),
                                 ),
                               ),
                             );
@@ -134,7 +134,7 @@ class _HubScreenState extends State<HubScreen> {
                           onPressed: () {
                             Navigator.of(context).push(ProfileScreen.route());
                           },
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.person_outline_rounded,
                             color: GameColors.mute,
                           ),
@@ -142,7 +142,7 @@ class _HubScreenState extends State<HubScreen> {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    const Text(
+                    Text(
                       'CHOOSE YOUR\nWORLD',
                       style: TextStyle(
                         color: GameColors.text,
@@ -155,7 +155,7 @@ class _HubScreenState extends State<HubScreen> {
                     const SizedBox(height: 10),
                     Text(
                       'Welcome, $greeting. Pick a category — more worlds can join later.',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.mute,
                         fontSize: 15,
                         height: 1.4,
@@ -189,6 +189,8 @@ class _HubScreenState extends State<HubScreen> {
                                   message:
                                       'Face Reveal — peel numbered tiles and name the sports star in 5 chances.',
                                   accent: GameColors.violet,
+                                  introducedAt:
+                                      FirstRunStore.tipPuzzlesIntroducedAt,
                                   child: tile,
                                 );
                               }
@@ -199,6 +201,8 @@ class _HubScreenState extends State<HubScreen> {
                                   message:
                                       'Stat Battle — cricket Top Trumps. Pick a stat and play until one deck is empty.',
                                   accent: GameColors.magenta,
+                                  introducedAt:
+                                      FirstRunStore.tipCardGamesIntroducedAt,
                                   child: tile,
                                 );
                               }
@@ -246,15 +250,20 @@ class _CategoryTile extends StatelessWidget {
           decoration: panelDecoration(glow: category.accent),
           child: Row(
             children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: category.accent.withOpacity(0.12),
-                  border: Border.all(color: category.accent.withOpacity(0.55)),
-                ),
-                child: Icon(category.icon, color: category.accent),
+              Builder(
+                builder: (context) {
+                  final accent = GameColors.readable(category.accent);
+                  return Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent.withOpacity(0.12),
+                      border: Border.all(color: accent.withOpacity(0.55)),
+                    ),
+                    child: Icon(category.icon, color: accent),
+                  );
+                },
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -263,7 +272,7 @@ class _CategoryTile extends StatelessWidget {
                   children: [
                     Text(
                       category.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontWeight: FontWeight.w900,
                         fontSize: 16,
@@ -289,7 +298,7 @@ class _CategoryTile extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       category.subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.mute,
                         height: 1.35,
                       ),
@@ -308,7 +317,7 @@ class _CategoryTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Icon(
                     Icons.arrow_forward_rounded,
-                    color: category.accent.withOpacity(0.9),
+                    color: GameColors.readable(category.accent).withOpacity(0.9),
                   ),
                 ],
               ),

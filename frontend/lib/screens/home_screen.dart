@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
       maybeShowFirstRunIntro(
         context,
         id: FirstRunStore.numberHunterId,
-        pages: const [
+        pages: [
           FirstRunPage(
             title: 'NUMBER HUNTER',
             body:
@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               FadeScaleRoute(page: const HubScreen()),
                             );
                           },
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_rounded,
                             color: GameColors.mute,
                           ),
@@ -94,13 +94,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: GameColors.magenta),
-                            color: GameColors.magenta.withOpacity(0.12),
+                            border: Border.all(color: GameColors.readable(GameColors.magenta)),
+                            color: GameColors.readable(GameColors.magenta).withOpacity(0.12),
                           ),
                           child: Text(
                             'NUMBER GAMES',
                             style: hudLabelStyle(
-                                color: GameColors.magenta, size: 10),
+                                color: GameColors.readable(GameColors.magenta), size: 10),
                           ),
                         ),
                         const Spacer(),
@@ -114,9 +114,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             label: Text('$count'),
                             backgroundColor: GameColors.gold,
                             textColor: const Color(0xFF071018),
-                            child: const Icon(
+                            child: Icon(
                               Icons.history_rounded,
-                              color: GameColors.cyan,
+                              color: GameColors.readable(GameColors.cyan),
                             ),
                           ),
                         ),
@@ -151,16 +151,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(height: 12),
                             const _Orb(),
                             const SizedBox(height: 24),
-                            const Text(
+                            Text(
                               'NUMBER',
                               style: TextStyle(
-                                color: GameColors.cyan,
+                                color: GameColors.readable(GameColors.cyan),
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 10,
                               ),
                             ),
-                            const Text(
+                            Text(
                               'HUNTER',
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -175,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Text(
                               '${level.name}  •  ${level.rangeLabel}\nFewer shots, more points. Unlock bigger hunts.',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GameColors.mute,
                                 fontSize: 15,
                                 height: 1.45,
@@ -202,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: _StatChip(
                                     title: 'POINTS',
                                     value: '${progress.totalPoints}',
-                                    color: GameColors.gold,
+                                    color: GameColors.readable(GameColors.gold),
                                   ),
                                 ),
                               ],
@@ -215,14 +215,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                   minHeight: 8,
                                   value: progress.nextLevelProgress,
                                   backgroundColor: const Color(0xFF222A4D),
-                                  color: GameColors.gold,
+                                  color: GameColors.readable(GameColors.gold),
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 '${progress.pointsToNext} PTS TO ${progress.nextLocked!.name}',
                                 style: hudLabelStyle(
-                                    color: GameColors.gold, size: 10),
+                                    color: GameColors.readable(GameColors.gold), size: 10),
                               ),
                             ],
                             const SizedBox(height: 16),
@@ -243,7 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     NeonButton(
                       label: 'LEVELS',
                       outlined: true,
-                      color: GameColors.gold,
+                      color: GameColors.readable(GameColors.gold),
                       height: 48,
                       onPressed: () {
                         Navigator.of(context).push(LevelsScreen.route());
@@ -253,7 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     NeonButton(
                       label: 'HISTORY',
                       outlined: true,
-                      color: GameColors.cyan,
+                      color: GameColors.readable(GameColors.cyan),
                       height: 48,
                       onPressed: () {
                         Navigator.of(context).push(HistoryScreen.route());
@@ -303,20 +303,20 @@ class _Orb extends StatelessWidget {
         gradient: const RadialGradient(
           colors: [Color(0xFF5B2C9D), Color(0xFF140B2E)],
         ),
-        border: Border.all(color: GameColors.cyan, width: 2),
+        border: Border.all(color: GameColors.readable(GameColors.cyan), width: 2),
         boxShadow: [
           BoxShadow(
-            color: GameColors.cyan.withOpacity(0.35),
+            color: GameColors.readable(GameColors.cyan).withOpacity(0.35),
             blurRadius: 36,
             spreadRadius: 4,
           ),
           BoxShadow(
-            color: GameColors.magenta.withOpacity(0.25),
+            color: GameColors.readable(GameColors.magenta).withOpacity(0.25),
             blurRadius: 48,
           ),
         ],
       ),
-      child: const Text(
+      child: Text(
         '?',
         style: TextStyle(
           color: GameColors.text,
@@ -332,12 +332,12 @@ class _StatChip extends StatelessWidget {
   const _StatChip({
     required this.title,
     required this.value,
-    this.color = GameColors.text,
+    this.color,
   });
 
   final String title;
   final String value;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -351,7 +351,7 @@ class _StatChip extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              color: color,
+              color: color ?? GameColors.text,
               fontWeight: FontWeight.w800,
               fontSize: 14,
               letterSpacing: 0.6,

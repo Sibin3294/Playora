@@ -58,7 +58,7 @@ class LegalDocumentScreen extends StatelessWidget {
               IconButton(
                 tooltip: 'Open in browser',
                 onPressed: _openExternal,
-                icon: const Icon(Icons.open_in_new_rounded),
+                icon: Icon(Icons.open_in_new_rounded),
               ),
           ],
         ),
@@ -71,7 +71,7 @@ class LegalDocumentScreen extends StatelessWidget {
               decoration: panelDecoration(glow: GameColors.cyan),
               child: Text(
                 body.trim(),
-                style: const TextStyle(
+                style: TextStyle(
                   color: GameColors.text,
                   fontSize: 14,
                   height: 1.55,

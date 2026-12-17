@@ -97,7 +97,9 @@ class CricketGround extends StatelessWidget {
                   top: 10,
                   child: Text(
                     'YOUR XI',
-                    style: hudLabelStyle(color: GameColors.lime, size: 9),
+                    style: hudLabelStyle(color: GameColors.limeNeon, size: 9).copyWith(
+                      color: GameColors.limeNeon,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -105,7 +107,9 @@ class CricketGround extends StatelessWidget {
                   top: 10,
                   child: Text(
                     '${picks.length}/11',
-                    style: hudLabelStyle(color: GameColors.gold, size: 9),
+                    style: hudLabelStyle(color: GameColors.goldNeon, size: 9).copyWith(
+                      color: GameColors.goldNeon,
+                    ),
                   ),
                 ),
               ],
@@ -222,7 +226,8 @@ class _PlayerMarker extends StatelessWidget {
                       child: Text(
                         '${slot.index + 1}',
                         style: TextStyle(
-                          color: filled ? kit.number : GameColors.mute,
+                          // Ground is always dark — never use theme mute/text.
+                          color: filled ? kit.number : GameColors.onDark,
                           fontSize: (jerseyW * 0.34).clamp(11.0, 16.0),
                           fontWeight: FontWeight.w900,
                           height: 1,
@@ -247,7 +252,7 @@ class _PlayerMarker extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: filled ? GameColors.text : GameColors.mute,
+                  color: filled ? GameColors.onDark : GameColors.muteOnDark,
                   fontSize: (width * 0.17).clamp(8.0, 10.0),
                   fontWeight: FontWeight.w800,
                   height: 1.05,
@@ -264,7 +269,7 @@ class _PlayerMarker extends StatelessWidget {
                 Icon(
                   Icons.flight_rounded,
                   size: (width * 0.22).clamp(9.0, 12.0),
-                  color: GameColors.magenta,
+                  color: GameColors.magentaNeon,
                   shadows: const [
                     Shadow(color: Color(0xCC000000), blurRadius: 3),
                   ],

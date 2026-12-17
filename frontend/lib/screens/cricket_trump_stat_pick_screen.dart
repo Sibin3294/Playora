@@ -68,33 +68,33 @@ class _CricketTrumpStatPickScreenState
                     IconButton(
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
                     ),
                     Text(
                       'LEVEL ${widget.level} UNLOCK',
-                      style: hudLabelStyle(color: GameColors.gold, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                     ),
                     const Spacer(),
                     Text(
                       '${_selected.length}/${widget.pickCount}',
-                      style: hudLabelStyle(color: GameColors.magenta, size: 11),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.magenta), size: 11),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Pick ${widget.pickCount} new stats',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'These join your carried stats for this level and beyond.',
                   style: TextStyle(color: GameColors.mute, height: 1.35),
                 ),
@@ -121,7 +121,7 @@ class _CricketTrumpStatPickScreenState
                 ),
                 NeonButton(
                   label: ready ? 'LOCK STATS & PLAY' : 'PICK ${widget.pickCount}',
-                  color: GameColors.magenta,
+                  color: GameColors.readable(GameColors.magenta),
                   onPressed: ready
                       ? () => Navigator.of(context)
                           .pop(_selected.toList(growable: false))
@@ -188,7 +188,7 @@ class _StatChip extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   'LOWER WINS',
-                  style: hudLabelStyle(color: GameColors.gold, size: 8),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 8),
                 ),
               ],
             ],

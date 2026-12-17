@@ -175,7 +175,7 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                     IconButton(
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
@@ -187,7 +187,7 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                     const Spacer(),
                     _MetaChip(
                       label: 'CLEARED $_cleared',
-                      color: GameColors.gold,
+                      color: GameColors.readable(GameColors.gold),
                     ),
                   ],
                 ),
@@ -198,7 +198,7 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                       : (_won == false
                           ? 'REVEALED'
                           : 'IDENTIFY THE PLAYER'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
@@ -213,7 +213,7 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                       : (_won == true
                           ? '${_puzzle.role} · ${_puzzle.country} · ${_puzzle.sport}'
                           : 'It was ${_puzzle.answer} · ${_puzzle.country}'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.mute,
                     height: 1.35,
                     fontSize: 13,
@@ -314,7 +314,7 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                           Text(
                             '${sportsFacePuzzles.length} PLAYERS IN ROTATION',
                             style: hudLabelStyle(
-                              color: GameColors.cyan,
+                              color: GameColors.readable(GameColors.cyan),
                               size: 9,
                             ),
                           ),
@@ -327,8 +327,8 @@ class _SportsFacePuzzleScreenState extends State<SportsFacePuzzleScreen>
                           child: Text(
                             _feedback!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: GameColors.gold,
+                            style: TextStyle(
+                              color: GameColors.readable(GameColors.gold),
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -481,7 +481,7 @@ class _OptionChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             color: missed
                 ? GameColors.coral.withOpacity(0.12)
-                : const Color(0xFF10162C),
+                : GameColors.inputFill,
             border: Border.all(color: color.withOpacity(missed ? 0.8 : 0.45)),
           ),
           child: Center(
@@ -543,7 +543,7 @@ class _ResultPlate extends StatelessWidget {
           Text(
             name,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 20,
@@ -553,7 +553,7 @@ class _ResultPlate extends StatelessWidget {
           Text(
             meta,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.mute,
               fontWeight: FontWeight.w600,
               fontSize: 12,
@@ -711,7 +711,7 @@ class _CardPortrait extends StatelessWidget {
                     const Spacer(),
                     _Tag(
                       text: puzzle.country.toUpperCase(),
-                      color: GameColors.gold,
+                      color: GameColors.readable(GameColors.gold),
                     ),
                   ],
                 ),
@@ -748,7 +748,7 @@ class _CardPortrait extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           '$_jerseyNo',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.text,
                             fontSize: 36,
                             fontWeight: FontWeight.w900,

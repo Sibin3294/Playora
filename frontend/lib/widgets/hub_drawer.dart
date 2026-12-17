@@ -10,6 +10,7 @@ import 'package:guess_game/screens/history_screen.dart';
 import 'package:guess_game/screens/legal_document_screen.dart';
 import 'package:guess_game/screens/login_screen.dart';
 import 'package:guess_game/screens/profile_screen.dart';
+import 'package:guess_game/theme/app_theme_controller.dart';
 import 'package:guess_game/theme/game_theme.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -73,7 +74,7 @@ class _HubDrawerState extends State<HubDrawer> {
         return AlertDialog(
           backgroundColor: GameColors.panelSolid,
           title: const Text('Delete account?'),
-          content: const Text(
+          content: Text(
             'This permanently deletes your Playora account, progress, and hunt history from our servers. This cannot be undone.',
             style: TextStyle(color: GameColors.mute, height: 1.4),
           ),
@@ -84,9 +85,9 @@ class _HubDrawerState extends State<HubDrawer> {
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text(
+              child: Text(
                 'Delete',
-                style: TextStyle(color: GameColors.coral),
+                style: TextStyle(color: GameColors.readable(GameColors.coral)),
               ),
             ),
           ],
@@ -124,9 +125,13 @@ class _HubDrawerState extends State<HubDrawer> {
       backgroundColor: GameColors.deep,
       child: SafeArea(
         child: ListenableBuilder(
-          listenable: GameSession.instance,
+          listenable: Listenable.merge([
+            GameSession.instance,
+            AppThemeController.instance,
+          ]),
           builder: (context, _) {
             final session = GameSession.instance;
+            final theme = AppThemeController.instance;
             final subtitle = session.isLoggedIn
                 ? (session.email ?? session.name ?? 'Signed in')
                 : (session.offline ? 'Guest · offline' : 'Guest session');
@@ -141,14 +146,14 @@ class _HubDrawerState extends State<HubDrawer> {
                     children: [
                       Text(
                         AppBrand.name.toUpperCase(),
-                        style: hudLabelStyle(color: GameColors.cyan, size: 13),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 13),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         session.isLoggedIn
                             ? (session.name?.toUpperCase() ?? 'PLAYER')
                             : 'GUEST',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
@@ -157,7 +162,7 @@ class _HubDrawerState extends State<HubDrawer> {
                       const SizedBox(height: 4),
                       Text(
                         subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.mute,
                           fontSize: 13,
                         ),
@@ -172,7 +177,7 @@ class _HubDrawerState extends State<HubDrawer> {
                     ],
                   ),
                 ),
-                const Divider(color: GameColors.panelBorder),
+                Divider(color: GameColors.panelBorder),
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -205,8 +210,45 @@ class _HubDrawerState extends State<HubDrawer> {
                             );
                           },
                         ),
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(20, 14, 20, 6),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+                        child: Text(
+                          'APPEARANCE',
+                          style: TextStyle(
+                            color: GameColors.mute,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.6,
+                          ),
+                        ),
+                      ),
+                      SwitchListTile(
+                        secondary: Icon(
+                          theme.isLight
+                              ? Icons.light_mode_outlined
+                              : Icons.dark_mode_outlined,
+                          color: GameColors.text,
+                        ),
+                        title: Text(
+                          'White theme',
+                          style: TextStyle(
+                            color: GameColors.text,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        subtitle: Text(
+                          theme.isLight ? 'On' : 'Off · Cosmic default',
+                          style: TextStyle(
+                            color: GameColors.mute,
+                            fontSize: 12,
+                          ),
+                        ),
+                        value: theme.isLight,
+                        activeColor: GameColors.text,
+                        onChanged: (_) => theme.toggleLight(),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
                         child: Text(
                           'SUPPORT & LEGAL',
                           style: TextStyle(
@@ -261,21 +303,8 @@ class _HubDrawerState extends State<HubDrawer> {
                           Navigator.of(context).push(AboutScreen.route());
                         },
                       ),
-                      _item(
-                        icon: Icons.article_outlined,
-                        label: 'Open-source licenses',
-                        onTap: () {
-                          Navigator.pop(context);
-                          showLicensePage(
-                            context: context,
-                            applicationName: AppBrand.name,
-                            applicationVersion: _versionLabel,
-                            applicationLegalese: AppLegal.copyright,
-                          );
-                        },
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(20, 14, 20, 6),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
                         child: Text(
                           'ACCOUNT',
                           style: TextStyle(
@@ -317,7 +346,7 @@ class _HubDrawerState extends State<HubDrawer> {
   }) {
     final color = danger ? GameColors.coral : GameColors.text;
     return ListTile(
-      leading: Icon(icon, color: danger ? GameColors.coral : GameColors.cyan),
+      leading: Icon(icon, color: danger ? GameColors.coral : GameColors.text),
       title: Text(
         label,
         style: TextStyle(

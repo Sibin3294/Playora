@@ -32,7 +32,7 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
       maybeShowFirstRunIntro(
         context,
         id: FirstRunStore.privateRoomId,
-        pages: const [
+        pages: [
           FirstRunPage(
             title: 'PRIVATE ROOM',
             body:
@@ -158,19 +158,19 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                       onPressed: _busy
                           ? null
                           : () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
                     ),
                     Text(
                       'PRIVATE ROOM',
-                      style: hudLabelStyle(color: GameColors.gold, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'INVITE &\nPLAY',
                   style: TextStyle(
                     color: GameColors.text,
@@ -181,7 +181,7 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'Create a room code, share it, and play a T20 with the same draft and match rules.',
                   style: TextStyle(
                     color: GameColors.mute,
@@ -198,17 +198,17 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                     children: [
                       Text(
                         'CREATE ROOM',
-                        style: hudLabelStyle(color: GameColors.gold, size: 10),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                       ),
                       const SizedBox(height: 8),
-                      const Text(
+                      Text(
                         'You become the host. Share the code when it appears.',
                         style: TextStyle(color: GameColors.mute, height: 1.35),
                       ),
                       const SizedBox(height: 14),
                       NeonButton(
                         label: _busy ? 'WORKING…' : 'CREATE ROOM',
-                        color: GameColors.gold,
+                        color: GameColors.readable(GameColors.gold),
                         height: 48,
                         onPressed: _busy ? null : _create,
                       ),
@@ -224,7 +224,7 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                     children: [
                       Text(
                         'JOIN ROOM',
-                        style: hudLabelStyle(color: GameColors.cyan, size: 10),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
                       ),
                       const SizedBox(height: 12),
                       TextField(
@@ -237,33 +237,33 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                           ),
                           LengthLimitingTextInputFormatter(6),
                         ],
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 3,
                         ),
                         decoration: InputDecoration(
                           hintText: 'ROOM CODE',
-                          hintStyle: const TextStyle(
+                          hintStyle: TextStyle(
                             color: GameColors.mute,
                             letterSpacing: 2,
                           ),
                           filled: true,
-                          fillColor: const Color(0xFF070B1A),
+                          fillColor: GameColors.inputFill,
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 14,
                             vertical: 14,
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
+                            borderSide: BorderSide(
                               color: GameColors.panelBorder,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: GameColors.cyan,
+                            borderSide: BorderSide(
+                              color: GameColors.readable(GameColors.cyan),
                               width: 1.6,
                             ),
                           ),
@@ -272,7 +272,7 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                       const SizedBox(height: 14),
                       NeonButton(
                         label: _busy ? 'WORKING…' : 'JOIN ROOM',
-                        color: GameColors.cyan,
+                        color: GameColors.readable(GameColors.cyan),
                         height: 48,
                         onPressed: _busy ? null : _join,
                       ),
@@ -284,8 +284,8 @@ class _CricketRoomHubScreenState extends State<CricketRoomHubScreen> {
                   Text(
                     _error!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: GameColors.coral,
+                    style: TextStyle(
+                      color: GameColors.readable(GameColors.coral),
                       fontWeight: FontWeight.w700,
                     ),
                   ),

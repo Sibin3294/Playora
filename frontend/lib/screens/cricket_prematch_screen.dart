@@ -138,7 +138,7 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
               children: [
                 Text(
                   '${widget.format.label} MATCH CENTRE',
-                  style: hudLabelStyle(color: GameColors.lime, size: 12),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -147,7 +147,7 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                       : (_step == _PrematchStep.toss
                           ? 'TOSS COMPLETE'
                           : 'PLAYING XIs'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -172,12 +172,12 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                               Text(
                                 'IF YOU WIN THE TOSS…',
                                 style: hudLabelStyle(
-                                  color: GameColors.gold,
+                                  color: GameColors.readable(GameColors.gold),
                                   size: 10,
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              const Text(
+                              Text(
                                 'Make your captain\'s call before the coin goes up.',
                                 style: TextStyle(
                                   color: GameColors.mute,
@@ -187,14 +187,14 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                               const SizedBox(height: 16),
                               NeonButton(
                                 label: 'BAT FIRST',
-                                color: GameColors.lime,
+                                color: GameColors.readable(GameColors.lime),
                                 onPressed: () => _choose(true),
                               ),
                               const SizedBox(height: 10),
                               NeonButton(
                                 label: 'BOWL FIRST',
                                 outlined: true,
-                                color: GameColors.cyan,
+                                color: GameColors.readable(GameColors.cyan),
                                 onPressed: () => _choose(false),
                               ),
                             ],
@@ -212,14 +212,14 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                               Text(
                                 _tossHeadline,
                                 style: hudLabelStyle(
-                                  color: GameColors.cyan,
+                                  color: GameColors.readable(GameColors.cyan),
                                   size: 11,
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 _tossDetail,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.text,
                                   fontWeight: FontWeight.w700,
                                   height: 1.35,
@@ -230,7 +230,7 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                                 _userBatsFirst == true
                                     ? 'Your XI will open the batting.'
                                     : 'Your XI will bowl first and chase later.',
-                                style: const TextStyle(color: GameColors.mute),
+                                style: TextStyle(color: GameColors.mute),
                               ),
                             ],
                           ),
@@ -256,7 +256,7 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                 if (_step == _PrematchStep.toss) ...[
                   NeonButton(
                     label: 'REVEAL PLAYING XIs',
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     onPressed: () =>
                         setState(() => _step = _PrematchStep.lineups),
                   ),
@@ -264,7 +264,7 @@ class _CricketPrematchScreenState extends State<CricketPrematchScreen> {
                 if (_step == _PrematchStep.lineups) ...[
                   NeonButton(
                     label: _busy ? 'WALKING OUT…' : 'TAKE THE FIELD',
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     onPressed: _busy ? null : _takeTheField,
                   ),
                 ],
@@ -290,11 +290,11 @@ class _VenueCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('VENUE', style: hudLabelStyle(color: GameColors.lime, size: 9)),
+          Text('VENUE', style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 9)),
           const SizedBox(height: 8),
           Text(
             venue.headline,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 18,
@@ -303,19 +303,19 @@ class _VenueCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '${venue.country}  •  Cap. ${venue.capacity}',
-            style: const TextStyle(color: GameColors.mute, fontSize: 12),
+            style: TextStyle(color: GameColors.mute, fontSize: 12),
           ),
           const SizedBox(height: 10),
           Text('PITCH REPORT', style: hudLabelStyle(size: 9)),
           const SizedBox(height: 6),
           Text(
             venue.pitchReport,
-            style: const TextStyle(color: GameColors.text, height: 1.4),
+            style: TextStyle(color: GameColors.text, height: 1.4),
           ),
           const SizedBox(height: 8),
           Text(
             '${venue.outfieldNote} Weather: ${venue.weather}.',
-            style: const TextStyle(color: GameColors.mute, height: 1.4),
+            style: TextStyle(color: GameColors.mute, height: 1.4),
           ),
         ],
       ),
@@ -342,7 +342,7 @@ class _FormCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           if (entries.isEmpty)
-            const Text(
+            Text(
               'No recent fixtures yet. This is a fresh page in the book.',
               style: TextStyle(color: GameColors.mute, height: 1.4),
             )
@@ -380,7 +380,7 @@ class _FormCard extends StatelessWidget {
                         children: [
                           Text(
                             entry.scoreline,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GameColors.text,
                               fontWeight: FontWeight.w800,
                               fontSize: 13,
@@ -389,7 +389,7 @@ class _FormCard extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${entry.venueName}  •  ${entry.summary}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GameColors.mute,
                               fontSize: 12,
                               height: 1.3,
@@ -444,7 +444,7 @@ class _XiCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       pick.player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontWeight: FontWeight.w800,
                         fontSize: 14,

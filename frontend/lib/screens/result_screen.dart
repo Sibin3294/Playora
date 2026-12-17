@@ -201,7 +201,7 @@ class _ResultScreenState extends State<ResultScreen>
                         Text(
                           subtitle,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.mute,
                             fontSize: 16,
                           ),
@@ -221,7 +221,7 @@ class _ResultScreenState extends State<ResultScreen>
                               const SizedBox(height: 6),
                               Text(
                                 '${widget.engine.secretNumber}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.text,
                                   fontSize: 56,
                                   fontWeight: FontWeight.w900,
@@ -232,7 +232,7 @@ class _ResultScreenState extends State<ResultScreen>
                                 won
                                     ? 'Solved in ${widget.engine.attemptsUsed} of ${widget.engine.maxAttempts} shots'
                                     : 'Closest shot was ${widget.engine.closestDistance} away',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.mute,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -251,7 +251,7 @@ class _ResultScreenState extends State<ResultScreen>
                               ),
                               Text(
                                 '${_level.name}  •  ${_progress.totalPoints} total',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.mute,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -264,8 +264,8 @@ class _ResultScreenState extends State<ResultScreen>
                           Text(
                             '${_unlocked.map((level) => level.name).join(' + ')} UNLOCKED',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: GameColors.lime,
+                            style: TextStyle(
+                              color: GameColors.readable(GameColors.lime),
                               fontWeight: FontWeight.w900,
                               letterSpacing: 1.6,
                             ),
@@ -276,7 +276,7 @@ class _ResultScreenState extends State<ResultScreen>
                           Text(
                             _loseCopy,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GameColors.text,
                               height: 1.45,
                               fontSize: 15,
@@ -285,7 +285,7 @@ class _ResultScreenState extends State<ResultScreen>
                         ],
                         if (won) ...[
                           const SizedBox(height: 16),
-                          const Text(
+                          Text(
                             'Sharp instincts. Run another hunt and protect the streak.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
@@ -303,7 +303,7 @@ class _ResultScreenState extends State<ResultScreen>
                     _progress.isUnlocked(_level.next!)) ...[
                   NeonButton(
                     label: 'NEXT LEVEL',
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     onPressed: () => _afterWinLeave(() {
                       final next = _level.next!;
                       GameSession.instance.selectLevel(next);
@@ -332,7 +332,7 @@ class _ResultScreenState extends State<ResultScreen>
                   }),
                   child: Text(
                     'VIEW HUNT LOG',
-                    style: hudLabelStyle(color: GameColors.cyan),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.cyan)),
                   ),
                 ),
                 TextButton(

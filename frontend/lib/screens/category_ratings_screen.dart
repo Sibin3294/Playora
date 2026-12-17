@@ -94,7 +94,7 @@ class _CategoryRatingsScreenState extends State<CategoryRatingsScreen> {
                         _summary.hasRatings
                             ? 'Average from ${_summary.count} player${_summary.count == 1 ? '' : 's'}'
                             : 'No ratings from players yet.',
-                        style: const TextStyle(color: GameColors.mute),
+                        style: TextStyle(color: GameColors.mute),
                       ),
                     ],
                   ),
@@ -106,9 +106,9 @@ class _CategoryRatingsScreenState extends State<CategoryRatingsScreen> {
                 ),
                 const SizedBox(height: 10),
                 if (_loading)
-                  const Expanded(
+                  Expanded(
                     child: Center(
-                      child: CircularProgressIndicator(color: GameColors.cyan),
+                      child: CircularProgressIndicator(color: GameColors.readable(GameColors.cyan)),
                     ),
                   )
                 else if (_error != null && _ratings.isEmpty)
@@ -116,12 +116,12 @@ class _CategoryRatingsScreenState extends State<CategoryRatingsScreen> {
                     child: Center(
                       child: Text(
                         _error!,
-                        style: const TextStyle(color: GameColors.coral),
+                        style: TextStyle(color: GameColors.readable(GameColors.coral)),
                       ),
                     ),
                   )
                 else if (_ratings.isEmpty)
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         'Be the first to rate this world.',
@@ -178,14 +178,14 @@ class _RatingTile extends StatelessWidget {
             foregroundColor: accent,
             child: Text(
               _initials,
-              style: const TextStyle(fontWeight: FontWeight.w900),
+              style: TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               rating.playerName,
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.text,
                 fontWeight: FontWeight.w800,
               ),

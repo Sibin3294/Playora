@@ -1,10 +1,10 @@
 /// Play Store / support links and legal URLs.
 class AppLegal {
   /// Change this to an inbox you monitor before Play Store launch.
-  static const supportEmail = 'support@playora.games';
+  static const supportEmail = 'srjtechsupport@gmail.com';
   static const privacyUrl = 'https://playora-api.onrender.com/privacy';
   static const termsUrl = 'https://playora-api.onrender.com/terms';
-  static const playStoreId = 'com.playora.app';
+  static const playStoreId = 'com.srj.playora';
   static const playStoreUrl =
       'https://play.google.com/store/apps/details?id=$playStoreId';
 

@@ -53,12 +53,12 @@ class _AboutScreenState extends State<AboutScreen> {
                 children: [
                   Text(
                     AppBrand.name.toUpperCase(),
-                    style: hudLabelStyle(color: GameColors.cyan, size: 14),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 14),
                   ),
                   const SizedBox(height: 10),
                   Text(
                     AppBrand.tagline,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.text,
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
@@ -72,7 +72,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   const Spacer(),
                   Text(
                     AppLegal.copyright,
-                    style: const TextStyle(color: GameColors.mute, fontSize: 12),
+                    style: TextStyle(color: GameColors.mute, fontSize: 12),
                   ),
                 ],
               ),
@@ -107,7 +107,7 @@ class _MetaRow extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.text,
                 fontWeight: FontWeight.w600,
               ),

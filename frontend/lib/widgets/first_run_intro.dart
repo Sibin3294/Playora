@@ -128,15 +128,16 @@ class _FirstRunIntroDialogState extends State<_FirstRunIntroDialog> {
                       onPageChanged: (value) => setState(() => _index = value),
                       itemBuilder: (context, index) {
                         final item = widget.pages[index];
+                        final accent = GameColors.readable(item.accent);
                         return Column(
                           children: [
-                            Icon(item.icon, color: item.accent, size: 48),
+                            Icon(item.icon, color: accent, size: 48),
                             const SizedBox(height: 16),
                             Text(
                               item.title,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: item.accent,
+                                color: accent,
                                 fontWeight: FontWeight.w900,
                                 fontSize: 22,
                                 letterSpacing: 0.8,
@@ -146,7 +147,7 @@ class _FirstRunIntroDialogState extends State<_FirstRunIntroDialog> {
                             Text(
                               item.body,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GameColors.mute,
                                 height: 1.4,
                                 fontSize: 15,

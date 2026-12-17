@@ -38,7 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       maybeShowFirstRunIntro(
         context,
         id: FirstRunStore.profileStreakId,
-        pages: const [
+        pages: [
           FirstRunPage(
             title: 'YOUR PROFILE',
             body:
@@ -168,14 +168,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         IconButton(
                           tooltip: 'Back',
                           onPressed: () => Navigator.of(context).maybePop(),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_rounded,
                             color: GameColors.mute,
                           ),
                         ),
                         Text(
                           'PROFILE',
-                          style: hudLabelStyle(color: GameColors.cyan, size: 12),
+                          style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 12),
                         ),
                       ],
                     ),
@@ -199,19 +199,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ],
                                   ),
                                   border: Border.all(
-                                    color: GameColors.cyan,
+                                    color: GameColors.readable(GameColors.cyan),
                                     width: 2,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: GameColors.cyan.withOpacity(0.28),
+                                      color: GameColors.readable(GameColors.cyan).withOpacity(0.28),
                                       blurRadius: 28,
                                     ),
                                   ],
                                 ),
                                 child: Text(
                                   displayName.characters.first.toUpperCase(),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: GameColors.text,
                                     fontSize: 40,
                                     fontWeight: FontWeight.w900,
@@ -223,7 +223,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Text(
                               displayName.toUpperCase(),
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GameColors.text,
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
@@ -250,7 +250,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Text(
                                 session.email!,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.mute,
                                   fontSize: 14,
                                 ),
@@ -272,17 +272,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   const SizedBox(height: 10),
                                   TextField(
                                     controller: _name,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.text,
                                       fontWeight: FontWeight.w700,
                                     ),
                                     decoration: InputDecoration(
                                       hintText: 'Your hunter name',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: GameColors.mute,
                                       ),
                                       filled: true,
-                                      fillColor: const Color(0xFF070B1A),
+                                      fillColor: GameColors.inputFill,
                                       contentPadding:
                                           const EdgeInsets.symmetric(
                                         horizontal: 14,
@@ -290,14 +290,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       ),
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: GameColors.panelBorder,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
-                                        borderSide: const BorderSide(
-                                          color: GameColors.cyan,
+                                        borderSide: BorderSide(
+                                          color: GameColors.readable(GameColors.cyan),
                                           width: 1.6,
                                         ),
                                       ),
@@ -332,7 +332,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     TextField(
                                       controller: _currentPassword,
                                       obscureText: true,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: GameColors.text,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -344,7 +344,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     TextField(
                                       controller: _newPassword,
                                       obscureText: true,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: GameColors.text,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -357,7 +357,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       label: _savingPassword
                                           ? 'UPDATING'
                                           : 'UPDATE PASSWORD',
-                                      color: GameColors.magenta,
+                                      color: GameColors.readable(GameColors.magenta),
                                       height: 48,
                                       onPressed: _savingPassword
                                           ? null
@@ -373,7 +373,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ? 'Create an account when you are back online to sync this profile.'
                                     : 'Sign in to sync points across devices and protect your account.',
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: GameColors.mute,
                                   height: 1.4,
                                 ),
@@ -384,8 +384,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Text(
                                 _error!,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: GameColors.coral,
+                                style: TextStyle(
+                                  color: GameColors.readable(GameColors.coral),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -395,8 +395,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Text(
                                 _message!,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: GameColors.lime,
+                                style: TextStyle(
+                                  color: GameColors.readable(GameColors.lime),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -405,7 +405,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             NeonButton(
                               label: 'LOG OUT',
                               outlined: true,
-                              color: GameColors.coral,
+                              color: GameColors.readable(GameColors.coral),
                               height: 48,
                               onPressed: _logout,
                             ),
@@ -426,17 +426,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   InputDecoration _fieldDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: GameColors.mute),
+      hintStyle: TextStyle(color: GameColors.mute),
       filled: true,
-      fillColor: const Color(0xFF070B1A),
+      fillColor: GameColors.inputFill,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: GameColors.panelBorder),
+        borderSide: BorderSide(color: GameColors.panelBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: GameColors.magenta, width: 1.6),
+        borderSide: BorderSide(color: GameColors.readable(GameColors.magenta), width: 1.6),
       ),
     );
   }
@@ -509,7 +509,7 @@ class _StreakBanner extends StatelessWidget {
                       hasTag
                           ? 'Best streak ${streak.longestStreak} days'
                           : 'Play 7 days for Bronze · 15 Silver · 30 Gold',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.mute,
                         fontSize: 12,
                       ),

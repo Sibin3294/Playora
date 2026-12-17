@@ -135,7 +135,8 @@ function stripTags(html: string): string {
   return html
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#0?160;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&#0?39;/g, "'")
     .replace(/&quot;/g, '"')
@@ -239,25 +240,70 @@ async function wikiGet(params: Record<string, string>): Promise<unknown> {
   throw new AppError(502, 'Wikipedia is unreachable right now.');
 }
 
-async function pageExists(title: string): Promise<boolean> {
-  const data = (await wikiGet({
+/**
+ * True only when the season page has a Squad section with a real player table.
+ * Empty stubs (e.g. next-year pages with 0 sections) must not win auto-detect.
+ */
+async function seasonHasUsableSquad(year: number): Promise<boolean> {
+  const title = `${year}_Mumbai_Indians_season`;
+  const sectionsData = (await wikiGet({
     action: 'parse',
     page: title,
     prop: 'sections',
-  })) as { error?: { code?: string }; parse?: unknown };
-  return !data.error && Boolean(data.parse);
+  })) as {
+    error?: { code?: string };
+    parse?: { sections?: Array<{ index: string; line: string }> };
+  };
+  if (sectionsData.error || !sectionsData.parse) return false;
+
+  const sectionIndex = findSquadSectionIndex(
+    sectionsData.parse.sections ?? [],
+  );
+  if (!sectionIndex) return false;
+
+  await sleep(200);
+  const textData = (await wikiGet({
+    action: 'parse',
+    page: title,
+    prop: 'text',
+    section: sectionIndex,
+  })) as {
+    error?: { info?: string };
+    parse?: { text?: { ['*']?: string } };
+  };
+  if (textData.error || !textData.parse?.text?.['*']) return false;
+
+  const players = parseSquadHtml(textData.parse.text['*']);
+  return players.length >= 8;
+}
+
+/** Prefer the latest season that actually has a published squad table. */
+export function candidateSeasonYears(
+  now = new Date(),
+  preferred?: number,
+): number[] {
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth() + 1; // 1–12
+  // IPL usually Mar–May. After June, current calendar year is the completed season.
+  // Jan–Feb: prefer last year until next squad pages fill in.
+  const defaults =
+    month >= 6
+      ? [year, year + 1, year - 1, year - 2]
+      : month >= 3
+        ? [year, year - 1, year + 1, year - 2]
+        : [year - 1, year, year + 1, year - 2];
+
+  const ordered = preferred
+    ? [preferred, preferred - 1, preferred + 1, ...defaults]
+    : defaults;
+  return [...new Set(ordered)];
 }
 
 async function resolveSeasonYear(preferred?: number): Promise<number> {
-  const now = new Date().getUTCFullYear();
-  const candidates = preferred
-    ? [preferred, preferred - 1]
-    : [now + 1, now, now - 1];
+  const candidates = candidateSeasonYears(new Date(), preferred);
 
   for (const year of candidates) {
-    // Probe one franchise season page — if MI exists, season is usable.
-    const title = `${year}_Mumbai_Indians_season`;
-    if (await pageExists(title)) {
+    if (await seasonHasUsableSquad(year)) {
       return year;
     }
     await sleep(250);

@@ -25,7 +25,7 @@ class CategoryGamesScreen extends StatelessWidget {
           backgroundColor: GameColors.panelSolid,
           content: Text(
             '${game.title} is coming soon.',
-            style: const TextStyle(color: GameColors.text),
+            style: TextStyle(color: GameColors.text),
           ),
         ),
       );
@@ -46,7 +46,7 @@ class CategoryGamesScreen extends StatelessWidget {
         Navigator.of(context).push(CricketTrumpHubScreen.route());
       default:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             backgroundColor: GameColors.panelSolid,
             content: Text(
               'That room is not wired yet.',
@@ -73,7 +73,7 @@ class CategoryGamesScreen extends StatelessWidget {
                     IconButton(
                       tooltip: 'Back to arcade',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
@@ -87,7 +87,7 @@ class CategoryGamesScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   category.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.mute,
                     fontSize: 15,
                     height: 1.4,
@@ -145,7 +145,7 @@ class _GameTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   game.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontWeight: FontWeight.w900,
                     fontSize: 20,
@@ -165,7 +165,7 @@ class _GameTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             game.tagline,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.mute,
               height: 1.4,
             ),

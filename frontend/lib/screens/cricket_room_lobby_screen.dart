@@ -234,7 +234,7 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                     IconButton(
                       tooltip: 'Leave',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.close_rounded,
                         color: GameColors.mute,
                       ),
@@ -242,18 +242,18 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                     Expanded(
                       child: Text(
                         'ROOM LOBBY',
-                        style: hudLabelStyle(color: GameColors.gold, size: 12),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                       ),
                     ),
                     if (_simulating)
                       Text(
                         'SIMULATING…',
-                        style: hudLabelStyle(color: GameColors.cyan, size: 10),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
                       ),
                   ],
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'PRIVATE\nFIXTURE',
                   style: TextStyle(
                     color: GameColors.text,
@@ -271,12 +271,12 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                     children: [
                       Text(
                         'SHARE CODE',
-                        style: hudLabelStyle(color: GameColors.gold, size: 10),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         widget.code,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontSize: 36,
                           fontWeight: FontWeight.w900,
@@ -291,7 +291,7 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                           );
                           if (!context.mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               backgroundColor: GameColors.panelSolid,
                               content: Text(
                                 'Room code copied.',
@@ -300,14 +300,14 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                             ),
                           );
                         },
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.copy_rounded,
-                          color: GameColors.gold,
+                          color: GameColors.readable(GameColors.gold),
                           size: 18,
                         ),
                         label: Text(
                           'COPY CODE',
-                          style: hudLabelStyle(color: GameColors.gold, size: 10),
+                          style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                         ),
                       ),
                     ],
@@ -348,8 +348,8 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                         Text(
                           _error!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: GameColors.coral,
+                          style: TextStyle(
+                            color: GameColors.readable(GameColors.coral),
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -361,13 +361,13 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                   if (!_iHaveSquad(room))
                     NeonButton(
                       label: _busy ? 'OPENING DRAFT…' : 'DRAFT YOUR XI',
-                      color: GameColors.lime,
+                      color: GameColors.readable(GameColors.lime),
                       onPressed: _busy ? null : _draft,
                     )
                   else if (!_iAmReady(room))
                     NeonButton(
                       label: _busy ? 'READYING…' : 'READY UP',
-                      color: GameColors.cyan,
+                      color: GameColors.readable(GameColors.cyan),
                       onPressed: _busy ? null : _ready,
                     )
                   else
@@ -376,7 +376,7 @@ class _CricketRoomLobbyScreenState extends State<CricketRoomLobbyScreen> {
                           ? 'OPENING MATCH…'
                           : 'WAITING FOR BOTH PLAYERS…',
                       textAlign: TextAlign.center,
-                      style: hudLabelStyle(color: GameColors.gold, size: 10),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                     ),
                 ],
               ],

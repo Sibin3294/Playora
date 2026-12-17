@@ -35,12 +35,12 @@ class LevelsScreen extends StatelessWidget {
                       children: [
                         IconButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_rounded,
                             color: GameColors.mute,
                           ),
                         ),
-                        const Expanded(
+                        Expanded(
                           child: Text(
                             'SELECT LEVEL',
                             textAlign: TextAlign.center,
@@ -65,8 +65,8 @@ class LevelsScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             '${_progress.totalPoints}',
-                            style: const TextStyle(
-                              color: GameColors.gold,
+                            style: TextStyle(
+                              color: GameColors.readable(GameColors.gold),
                               fontSize: 36,
                               fontWeight: FontWeight.w900,
                             ),
@@ -79,21 +79,21 @@ class LevelsScreen extends StatelessWidget {
                                 minHeight: 8,
                                 value: _progress.nextLevelProgress,
                                 backgroundColor: const Color(0xFF222A4D),
-                                color: GameColors.gold,
+                                color: GameColors.readable(GameColors.gold),
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               '${_progress.pointsToNext} PTS TO ${_progress.nextLocked!.name}',
                               style: hudLabelStyle(
-                                color: GameColors.gold,
+                                color: GameColors.readable(GameColors.gold),
                                 size: 10,
                               ),
                             ),
                           ] else
                             Text(
                               'EVERY LEVEL UNLOCKED',
-                              style: hudLabelStyle(color: GameColors.lime),
+                              style: hudLabelStyle(color: GameColors.readable(GameColors.lime)),
                             ),
                         ],
                       ),
@@ -213,7 +213,7 @@ class _LevelCard extends StatelessWidget {
                     unlocked
                         ? '${level.rangeLabel}  •  ${level.maxAttempts} shots  •  x${level.multiplier}'
                         : 'Need ${level.pointsToUnlock - points} more pts',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.mute,
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
@@ -222,7 +222,7 @@ class _LevelCard extends StatelessWidget {
                   Text(
                     level.blurb,
                     style:
-                        const TextStyle(color: GameColors.mute, fontSize: 12),
+                        TextStyle(color: GameColors.mute, fontSize: 12),
                   ),
                 ],
               ),

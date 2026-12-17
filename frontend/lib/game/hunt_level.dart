@@ -53,7 +53,7 @@ class HuntLevel {
     maxAttempts: 10,
     pointsToUnlock: 0,
     multiplier: 1,
-    accent: GameColors.cyan,
+    accent: GameColors.cyanNeon,
   );
 
   static const hunter = HuntLevel(
@@ -65,7 +65,7 @@ class HuntLevel {
     maxAttempts: 12,
     pointsToUnlock: 70,
     multiplier: 1.25,
-    accent: GameColors.lime,
+    accent: GameColors.limeNeon,
   );
 
   static const ranger = HuntLevel(
@@ -77,7 +77,7 @@ class HuntLevel {
     maxAttempts: 12,
     pointsToUnlock: 180,
     multiplier: 1.5,
-    accent: GameColors.gold,
+    accent: GameColors.goldNeon,
   );
 
   static const ace = HuntLevel(
@@ -89,7 +89,7 @@ class HuntLevel {
     maxAttempts: 12,
     pointsToUnlock: 360,
     multiplier: 2,
-    accent: GameColors.magenta,
+    accent: GameColors.magentaNeon,
   );
 
   static const phantom = HuntLevel(
@@ -101,7 +101,7 @@ class HuntLevel {
     maxAttempts: 12,
     pointsToUnlock: 650,
     multiplier: 2.5,
-    accent: GameColors.violet,
+    accent: GameColors.violetNeon,
   );
 
   static const List<HuntLevel> seedAll = [

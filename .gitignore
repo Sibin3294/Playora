@@ -4,7 +4,9 @@
 *.log
 *.swp
 *.apk
+*.aab
 *.ipa
+store_listing/
 
 # Frontend (Flutter)
 frontend/.dart_tool/
@@ -20,6 +22,9 @@ frontend/android/app/profile
 frontend/android/app/release
 frontend/app.*.symbols
 frontend/app.*.map.json
+frontend/android/key.properties
+frontend/android/*.jks
+frontend/android/*.keystore
 
 # Admin (Flutter)
 admin/.dart_tool/

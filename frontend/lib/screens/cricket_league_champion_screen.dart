@@ -113,22 +113,22 @@ class _CricketLeagueChampionScreenState
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.emoji_events_rounded,
-                        color: GameColors.gold,
+                        color: GameColors.readable(GameColors.gold),
                         size: 52,
                       ),
                       const SizedBox(height: 12),
                       Text(
                         'CONGRATULATIONS!',
                         textAlign: TextAlign.center,
-                        style: hudLabelStyle(color: GameColors.gold, size: 14),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 14),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         '${widget.franchise.name}\nare the champions!',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
@@ -140,7 +140,7 @@ class _CricketLeagueChampionScreenState
                       Text(
                         widget.competitionName,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.mute,
                           fontWeight: FontWeight.w700,
                         ),
@@ -148,7 +148,7 @@ class _CricketLeagueChampionScreenState
                       const SizedBox(height: 20),
                       NeonButton(
                         label: 'CELEBRATE',
-                        color: GameColors.gold,
+                        color: GameColors.readable(GameColors.gold),
                         height: 48,
                         onPressed: () => Navigator.of(context).pop(),
                       ),
@@ -228,7 +228,7 @@ class _CricketLeagueChampionScreenState
                   children: [
                     Text(
                       widget.competitionName.toUpperCase(),
-                      style: hudLabelStyle(color: GameColors.gold, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                     ),
                     const Spacer(),
                     ScaleTransition(
@@ -250,24 +250,24 @@ class _CricketLeagueChampionScreenState
                                     panelDecoration(glow: GameColors.gold),
                                 child: Column(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.emoji_events_rounded,
-                                      color: GameColors.gold,
+                                      color: GameColors.readable(GameColors.gold),
                                       size: 64,
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
                                       'CHAMPIONS',
                                       style: hudLabelStyle(
-                                        color: GameColors.gold,
+                                        color: GameColors.readable(GameColors.gold),
                                         size: 13,
                                       ),
                                     ),
                                     const SizedBox(height: 14),
                                     Text(
                                       widget.franchise.shortName,
-                                      style: const TextStyle(
-                                        color: GameColors.gold,
+                                      style: TextStyle(
+                                        color: GameColors.readable(GameColors.gold),
                                         fontSize: 52,
                                         fontWeight: FontWeight.w900,
                                         letterSpacing: 2,
@@ -277,14 +277,14 @@ class _CricketLeagueChampionScreenState
                                     Text(
                                       widget.franchise.name,
                                       textAlign: TextAlign.center,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: GameColors.text,
                                         fontSize: 22,
                                         fontWeight: FontWeight.w900,
                                       ),
                                     ),
                                     const SizedBox(height: 16),
-                                    const Text(
+                                    Text(
                                       'You drafted the XI, survived the league grind, and lifted the cup on the final night.',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
@@ -303,7 +303,7 @@ class _CricketLeagueChampionScreenState
                     const Spacer(),
                     NeonButton(
                       label: 'BACK TO THE PAVILION',
-                      color: GameColors.gold,
+                      color: GameColors.readable(GameColors.gold),
                       onPressed: _leave,
                     ),
                   ],
@@ -335,12 +335,12 @@ class _CricketLeagueChampionScreenState
                               color: const Color(0xEE1A1430),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: GameColors.gold,
+                                color: GameColors.readable(GameColors.gold),
                                 width: 1.4,
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: GameColors.gold.withOpacity(0.35),
+                                  color: GameColors.readable(GameColors.gold).withOpacity(0.35),
                                   blurRadius: 22,
                                 ),
                               ],
@@ -351,7 +351,7 @@ class _CricketLeagueChampionScreenState
                                   line.title,
                                   textAlign: TextAlign.center,
                                   style: hudLabelStyle(
-                                    color: GameColors.gold,
+                                    color: GameColors.readable(GameColors.gold),
                                     size: 11,
                                   ),
                                 ),
@@ -359,7 +359,7 @@ class _CricketLeagueChampionScreenState
                                 Text(
                                   line.body,
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: GameColors.text,
                                     fontWeight: FontWeight.w800,
                                     fontSize: 16,
@@ -410,7 +410,7 @@ class _PaperBit {
   final bool rect;
 
   factory _PaperBit.random(Random random) {
-    const palette = <Color>[
+    final palette = <Color>[
       GameColors.gold,
       GameColors.cyan,
       GameColors.magenta,

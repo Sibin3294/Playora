@@ -35,5 +35,5 @@ You may stop using Playora and delete your account. We may suspend access for ab
 We may update these Terms. Continued use after changes means you accept them.
 
 11. Contact
-support@playora.games
+srjtechsupport@gmail.com
 ''';

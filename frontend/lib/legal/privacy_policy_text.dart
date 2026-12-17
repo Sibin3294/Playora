@@ -43,6 +43,6 @@ Our servers may be located outside your country. By using Playora you understand
 We may update this policy. The “Last updated” date will change when we do. Continued use after updates means you accept the revised policy.
 
 10. Contact
-Email: support@playora.games
+Email: srjtechsupport@gmail.com
 Web: https://playora-api.onrender.com/privacy
 ''';

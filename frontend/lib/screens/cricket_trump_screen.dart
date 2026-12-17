@@ -277,7 +277,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                       Text(
                         body,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
@@ -302,7 +302,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                             ? 'Level ${widget.level} · ${widget.activeStats.length} stats'
                             : 'Retry this level when ready.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.mute,
                           fontWeight: FontWeight.w600,
                         ),
@@ -367,7 +367,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                         IconButton(
                           tooltip: 'Back',
                           onPressed: () => Navigator.of(context).maybePop(),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_rounded,
                             color: GameColors.mute,
                           ),
@@ -375,7 +375,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                         Text(
                           'STAT BATTLE · L${widget.level}',
                           style: hudLabelStyle(
-                            color: GameColors.magenta,
+                            color: GameColors.readable(GameColors.magenta),
                             size: 12,
                           ),
                         ),
@@ -390,7 +390,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                             child: Text(
                               'REMATCH',
                               style: hudLabelStyle(
-                                color: GameColors.gold,
+                                color: GameColors.readable(GameColors.gold),
                                 size: 10,
                               ),
                             ),
@@ -405,7 +405,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                                 '${_targetLast != null && _targetLast != _targetBest ? ' · last win ${TrumpProgression.formatDuration(_targetLast!)}' : ''}'
                             : 'Last win ${TrumpProgression.formatDuration(_targetLast!)} — set a best!',
                         textAlign: TextAlign.center,
-                        style: hudLabelStyle(color: GameColors.gold, size: 9),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 9),
                       ),
                     ],
                     const SizedBox(height: 8),
@@ -481,7 +481,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                         const SizedBox(height: 16),
                         NeonButton(
                           label: 'PLAY AGAIN',
-                          color: GameColors.magenta,
+                          color: GameColors.readable(GameColors.magenta),
                           onPressed: _newMatch,
                         ),
                         const SizedBox(height: 8),
@@ -499,7 +499,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                         Text(
                           'YOUR CALL — TAP A STAT',
                           style: hudLabelStyle(
-                            color: GameColors.gold,
+                            color: GameColors.readable(GameColors.gold),
                             size: 10,
                           ),
                         ),
@@ -518,7 +518,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                                   label:
                                       '${stat.shortLabel}  ${userCard?.displayOf(stat) ?? '-'}',
                                   outlined: true,
-                                  color: GameColors.magenta,
+                                  color: GameColors.readable(GameColors.magenta),
                                   height: 42,
                                   onPressed: () => _play(
                                     stat,
@@ -536,7 +536,7 @@ class _CricketTrumpScreenState extends State<CricketTrumpScreen>
                               'CPU is picking a stat…',
                               textAlign: TextAlign.center,
                               style: hudLabelStyle(
-                                color: GameColors.coral,
+                                color: GameColors.readable(GameColors.coral),
                                 size: 11,
                               ),
                             ),
@@ -570,9 +570,9 @@ class _LiveTimerChip extends StatelessWidget {
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: GameColors.gold.withOpacity(0.12),
+        color: GameColors.readable(GameColors.gold).withOpacity(0.12),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: GameColors.gold.withOpacity(0.55)),
+        border: Border.all(color: GameColors.readable(GameColors.gold).withOpacity(0.55)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -580,13 +580,13 @@ class _LiveTimerChip extends StatelessWidget {
           Icon(
             running ? Icons.timer_outlined : Icons.timer_off_outlined,
             size: 14,
-            color: GameColors.gold,
+            color: GameColors.readable(GameColors.gold),
           ),
           const SizedBox(width: 5),
           Text(
             TrumpProgression.formatDuration(elapsed),
-            style: const TextStyle(
-              color: GameColors.gold,
+            style: TextStyle(
+              color: GameColors.readable(GameColors.gold),
               fontWeight: FontWeight.w900,
               fontSize: 13,
               fontFeatures: [FontFeature.tabularFigures()],
@@ -617,7 +617,7 @@ class _Scoreboard extends StatelessWidget {
           child: _ScoreChip(
             label: 'YOU',
             value: '$userCards',
-            color: GameColors.cyan,
+            color: GameColors.readable(GameColors.cyan),
           ),
         ),
         const SizedBox(width: 8),
@@ -625,7 +625,7 @@ class _Scoreboard extends StatelessWidget {
           child: _ScoreChip(
             label: 'POT',
             value: '$potCards',
-            color: GameColors.gold,
+            color: GameColors.readable(GameColors.gold),
           ),
         ),
         const SizedBox(width: 8),
@@ -633,7 +633,7 @@ class _Scoreboard extends StatelessWidget {
           child: _ScoreChip(
             label: 'CPU',
             value: '$cpuCards',
-            color: GameColors.coral,
+            color: GameColors.readable(GameColors.coral),
           ),
         ),
       ],
@@ -770,7 +770,7 @@ class _TurnBanner extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.mute,
                       fontSize: 12,
                       height: 1.25,
@@ -857,7 +857,7 @@ class _RoundResultBanner extends StatelessWidget {
                 child: _ValuePill(
                   label: 'YOU',
                   value: u,
-                  color: GameColors.cyan,
+                  color: GameColors.readable(GameColors.cyan),
                   won: result.outcome == TrumpRoundOutcome.userWin,
                 ),
               ),
@@ -872,7 +872,7 @@ class _RoundResultBanner extends StatelessWidget {
                 child: _ValuePill(
                   label: 'CPU',
                   value: c,
-                  color: GameColors.coral,
+                  color: GameColors.readable(GameColors.coral),
                   won: result.outcome == TrumpRoundOutcome.cpuWin,
                 ),
               ),
@@ -882,7 +882,7 @@ class _RoundResultBanner extends StatelessWidget {
           Text(
             detail,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w700,
               height: 1.35,
@@ -1027,7 +1027,7 @@ class _StatCardView extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   card!.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontWeight: FontWeight.w900,
                     fontSize: 15,
@@ -1037,7 +1037,7 @@ class _StatCardView extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   card!.teamShort,
-                  style: hudLabelStyle(color: GameColors.gold, size: 10),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                 ),
                 const SizedBox(height: 10),
                 for (final stat in activeStats)
@@ -1138,7 +1138,7 @@ class _PaperBit {
   final bool rect;
 
   factory _PaperBit.random(Random random) {
-    const palette = <Color>[
+    final palette = <Color>[
       GameColors.gold,
       GameColors.cyan,
       GameColors.magenta,

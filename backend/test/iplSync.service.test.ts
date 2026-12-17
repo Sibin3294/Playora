@@ -1,6 +1,21 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { parseSquadHtml } from '../src/services/iplSync.service.ts';
+import {
+  candidateSeasonYears,
+  parseSquadHtml,
+} from '../src/services/iplSync.service.ts';
+
+describe('candidateSeasonYears', () => {
+  it('prefers the completed season after mid-year, not empty next-year stubs', () => {
+    const december = candidateSeasonYears(new Date(Date.UTC(2026, 11, 17)));
+    assert.deepEqual(december.slice(0, 3), [2026, 2027, 2025]);
+  });
+
+  it('honors an explicit preferred year first', () => {
+    const years = candidateSeasonYears(new Date(Date.UTC(2026, 11, 17)), 2025);
+    assert.equal(years[0], 2025);
+  });
+});
 
 describe('parseSquadHtml', () => {
   it('parses a Wikipedia-style IPL squad table', () => {

@@ -17,13 +17,13 @@ class RangeTrack extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('${engine.lowBound}',
-                style: hudLabelStyle(color: GameColors.cyan)),
+                style: hudLabelStyle(color: GameColors.readable(GameColors.cyan))),
             Text(
               'SEARCH WINDOW',
               style: hudLabelStyle(size: 10),
             ),
             Text('${engine.highBound}',
-                style: hudLabelStyle(color: GameColors.magenta)),
+                style: hudLabelStyle(color: GameColors.readable(GameColors.magenta))),
           ],
         ),
         const SizedBox(height: 8),
@@ -73,7 +73,7 @@ class _RangePainter extends CustomPainter {
     canvas.drawRRect(
       window,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           colors: [GameColors.cyan, GameColors.magenta],
         ).createShader(Rect.fromLTWH(
             left, 0, (right - left).clamp(4, size.width), size.height)),

@@ -11,7 +11,7 @@ class SportsFacePuzzle {
     this.sport = 'Cricket',
     this.country = '',
     this.role = '',
-    this.accent = GameColors.violet,
+    this.accent = GameColors.violetNeon,
   });
 
   final String id;
@@ -232,7 +232,7 @@ Color _accentFromJson(dynamic value) {
       return Color(raw.length <= 6 ? (0xFF000000 | parsed) : parsed);
     }
   }
-  return GameColors.violet;
+  return GameColors.violetNeon;
 }
 
 SportsFacePuzzle sportsFacePuzzleFromJson(Map<String, dynamic> json) {

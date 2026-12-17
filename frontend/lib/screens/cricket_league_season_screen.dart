@@ -246,7 +246,7 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                     Expanded(
                       child: Text(
                         '${widget.userTeam.shortName} • ${widget.competition.name.toUpperCase()}',
-                        style: hudLabelStyle(color: GameColors.lime, size: 11),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 11),
                       ),
                     ),
                     if (_canSkip)
@@ -261,7 +261,7 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                         ),
                         child: Text(
                           'SKIP',
-                          style: hudLabelStyle(color: GameColors.gold, size: 11),
+                          style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 11),
                         ),
                       ),
                   ],
@@ -269,7 +269,7 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -283,19 +283,19 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                           child: Text(
                             _error!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: GameColors.coral,
+                            style: TextStyle(
+                              color: GameColors.readable(GameColors.coral),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                         )
                       : switch (_phase) {
-                          _SeasonPhase.loading => const Center(
+                          _SeasonPhase.loading => Center(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   CircularProgressIndicator(
-                                    color: GameColors.lime,
+                                    color: GameColors.readable(GameColors.lime),
                                   ),
                                   SizedBox(height: 16),
                                   Text(
@@ -355,11 +355,11 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                           _SeasonPhase.eliminated => _EliminatedView(
                               season: season!,
                             ),
-                          _SeasonPhase.champion => const Center(
+                          _SeasonPhase.champion => Center(
                               child: Text(
                                 'RAISING THE CUP…',
                                 style: TextStyle(
-                                  color: GameColors.gold,
+                                  color: GameColors.readable(GameColors.gold),
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1.4,
                                 ),
@@ -380,13 +380,13 @@ class _CricketLeagueSeasonScreenState extends State<CricketLeagueSeasonScreen> {
                             ? 'MATCH IN PROGRESS…'
                             : 'AUTOPLAYING FIXTURES…',
                     textAlign: TextAlign.center,
-                    style: hudLabelStyle(color: GameColors.gold, size: 10),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                   ),
                 ],
                 if (_phase == _SeasonPhase.eliminated) ...[
                   NeonButton(
                     label: 'BACK TO THE HUB',
-                    color: GameColors.cyan,
+                    color: GameColors.readable(GameColors.cyan),
                     onPressed: () {
                       Navigator.of(context).popUntil((route) => route.isFirst);
                     },
@@ -498,7 +498,7 @@ class _MatchSegmentChip extends StatelessWidget {
         text = GameColors.cyan;
       case _SegmentResult.pending:
         border = GameColors.panelBorder;
-        fill = const Color(0xFF0A0F22);
+        fill = GameColors.inputFill;
         text = GameColors.mute;
     }
 
@@ -517,7 +517,7 @@ class _MatchSegmentChip extends StatelessWidget {
         boxShadow: result == _SegmentResult.active
             ? [
                 BoxShadow(
-                  color: GameColors.cyan.withOpacity(0.35),
+                  color: GameColors.readable(GameColors.cyan).withOpacity(0.35),
                   blurRadius: 12,
                   spreadRadius: 0.5,
                 ),
@@ -585,7 +585,7 @@ class _MatchProgressViewState extends State<_MatchProgressView>
         children: [
           Text(
             widget.progress,
-            style: hudLabelStyle(color: GameColors.gold, size: 10),
+            style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
           ),
           const SizedBox(height: 12),
           _MatchSegmentStrip(
@@ -610,16 +610,16 @@ class _MatchProgressViewState extends State<_MatchProgressView>
               children: [
                 Text(
                   widget.stageLabel.toUpperCase(),
-                  style: hudLabelStyle(color: GameColors.cyan, size: 10),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
                 ),
                 const SizedBox(height: 14),
-                const Icon(
+                Icon(
                   Icons.sports_cricket_rounded,
-                  color: GameColors.cyan,
+                  color: GameColors.readable(GameColors.cyan),
                   size: 48,
                 ),
                 const SizedBox(height: 14),
-                const Text(
+                Text(
                   'MATCH IN PROGRESS',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -633,8 +633,8 @@ class _MatchProgressViewState extends State<_MatchProgressView>
                 Text(
                   'vs ${widget.opponentLabel}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: GameColors.gold,
+                  style: TextStyle(
+                    color: GameColors.readable(GameColors.gold),
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     letterSpacing: 0.8,
@@ -650,7 +650,7 @@ class _MatchProgressViewState extends State<_MatchProgressView>
                         value: 0.35 + (_pulse.value * 0.45),
                         minHeight: 6,
                         backgroundColor: GameColors.panelBorder.withOpacity(0.45),
-                        color: GameColors.cyan,
+                        color: GameColors.readable(GameColors.cyan),
                       );
                     },
                   ),
@@ -691,7 +691,7 @@ class _MatchResultView extends StatelessWidget {
 
     return ListView(
       children: [
-        Text(progress, style: hudLabelStyle(color: GameColors.gold, size: 10)),
+        Text(progress, style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10)),
         const SizedBox(height: 12),
         _MatchSegmentStrip(
           matches: matches,
@@ -723,7 +723,7 @@ class _MatchResultView extends StatelessWidget {
               Text(
                 match.scoreline,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GameColors.text,
                   fontWeight: FontWeight.w900,
                   fontSize: 18,
@@ -733,7 +733,7 @@ class _MatchResultView extends StatelessWidget {
               Text(
                 match.summary,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: GameColors.mute, height: 1.35),
+                style: TextStyle(color: GameColors.mute, height: 1.35),
               ),
               const SizedBox(height: 8),
               Text(
@@ -779,7 +779,7 @@ class _MiniInnings extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${card.runs}/${card.wickets} (${card.oversLabel} ov)',
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 20,
@@ -794,7 +794,7 @@ class _MiniInnings extends StatelessWidget {
                   Expanded(
                     child: Text(
                       batter.player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -803,7 +803,7 @@ class _MiniInnings extends StatelessWidget {
                   ),
                   Text(
                     '${batter.runs} (${batter.balls})',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.mute,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -821,7 +821,7 @@ class _MiniInnings extends StatelessWidget {
                   Expanded(
                     child: Text(
                       bowler.player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.mute,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -830,7 +830,7 @@ class _MiniInnings extends StatelessWidget {
                   ),
                   Text(
                     '${bowler.wickets}/${bowler.runsConceded}',
-                    style: hudLabelStyle(color: GameColors.gold, size: 9),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 9),
                   ),
                 ],
               ),
@@ -905,7 +905,7 @@ class _StandingsView extends StatelessWidget {
               for (var i = 0; i < rows.length; i++) ...[
                 _StandingRow(rank: i + 1, row: rows[i], playoffCut: i < 4),
                 if (i == 3)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Divider(color: GameColors.panelBorder, height: 1),
                   ),
@@ -1033,13 +1033,13 @@ class _EliminatedView extends StatelessWidget {
           children: [
             Text(
               stage?.label ?? 'SEASON END',
-              style: hudLabelStyle(color: GameColors.magenta, size: 11),
+              style: hudLabelStyle(color: GameColors.readable(GameColors.magenta), size: 11),
             ),
             const SizedBox(height: 12),
             Text(
               '${season.userTeam.shortName} ELIMINATED',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.text,
                 fontWeight: FontWeight.w900,
                 fontSize: 26,
@@ -1050,7 +1050,7 @@ class _EliminatedView extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: GameColors.mute, height: 1.4),
+              style: TextStyle(color: GameColors.mute, height: 1.4),
             ),
           ],
         ),

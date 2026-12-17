@@ -11,16 +11,22 @@ class FeatureTip extends StatefulWidget {
     required this.title,
     required this.message,
     required this.child,
-    this.accent = GameColors.gold,
+    this.accent,
     this.preferBelow = true,
+    this.introducedAt,
+    this.maxAge = FirstRunStore.defaultTipMaxAge,
   });
 
   final String id;
   final String title;
   final String message;
   final Widget child;
-  final Color accent;
+  final Color? accent;
   final bool preferBelow;
+
+  /// When the feature launched. Tip is hidden once older than [maxAge].
+  final DateTime? introducedAt;
+  final Duration maxAge;
 
   @override
   State<FeatureTip> createState() => _FeatureTipState();
@@ -37,7 +43,11 @@ class _FeatureTipState extends State<FeatureTip> {
   }
 
   Future<void> _check() async {
-    final show = await FirstRunStore.instance.shouldShow(widget.id);
+    final show = await FirstRunStore.instance.shouldShowTip(
+      widget.id,
+      introducedAt: widget.introducedAt,
+      maxAge: widget.maxAge,
+    );
     if (!mounted) return;
     setState(() {
       _checked = true;
@@ -54,6 +64,7 @@ class _FeatureTipState extends State<FeatureTip> {
   @override
   Widget build(BuildContext context) {
     if (!_checked || !_visible) return widget.child;
+    final accent = GameColors.onDarkAccent(widget.accent);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +74,7 @@ class _FeatureTipState extends State<FeatureTip> {
           _TipBubble(
             title: widget.title,
             message: widget.message,
-            accent: widget.accent,
+            accent: accent,
             onDismiss: _dismiss,
             arrowDown: false,
           ),
@@ -72,10 +83,10 @@ class _FeatureTipState extends State<FeatureTip> {
         DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: widget.accent, width: 1.6),
+            border: Border.all(color: accent, width: 1.6),
             boxShadow: [
               BoxShadow(
-                color: widget.accent.withOpacity(0.28),
+                color: accent.withOpacity(0.28),
                 blurRadius: 16,
                 spreadRadius: 0.5,
               ),
@@ -88,7 +99,7 @@ class _FeatureTipState extends State<FeatureTip> {
           _TipBubble(
             title: widget.title,
             message: widget.message,
-            accent: widget.accent,
+            accent: accent,
             onDismiss: _dismiss,
             arrowDown: true,
           ),
@@ -151,13 +162,15 @@ class _TipBubble extends StatelessWidget {
                   children: [
                     Text(
                       title.toUpperCase(),
-                      style: hudLabelStyle(color: accent, size: 10),
+                      style: hudLabelStyle(color: accent, size: 10).copyWith(
+                        color: accent,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       message,
                       style: const TextStyle(
-                        color: GameColors.text,
+                        color: GameColors.onDark,
                         height: 1.35,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

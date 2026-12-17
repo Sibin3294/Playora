@@ -262,14 +262,14 @@ class _PlayScreenState extends State<PlayScreen>
               child: Padding(
                 padding: const EdgeInsets.all(28),
                 child: _startError == null
-                    ? const CircularProgressIndicator(color: GameColors.cyan)
+                    ? CircularProgressIndicator(color: GameColors.readable(GameColors.cyan))
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             _startError!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: GameColors.coral),
+                            style: TextStyle(color: GameColors.readable(GameColors.coral)),
                           ),
                           const SizedBox(height: 16),
                           NeonButton(
@@ -280,7 +280,7 @@ class _PlayScreenState extends State<PlayScreen>
                           NeonButton(
                             label: 'PLAY OFFLINE',
                             outlined: true,
-                            color: GameColors.gold,
+                            color: GameColors.readable(GameColors.gold),
                             onPressed: () {
                               setState(() {
                                 _startError = null;
@@ -315,13 +315,13 @@ class _PlayScreenState extends State<PlayScreen>
                     children: [
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close, color: GameColors.mute),
+                        icon: Icon(Icons.close, color: GameColors.mute),
                       ),
                       Expanded(
                         child: Text(
                           engine.level?.name ?? 'HUNT IN PROGRESS',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.text,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.8,
@@ -384,8 +384,8 @@ class _PlayScreenState extends State<PlayScreen>
                                   const SizedBox(height: 4),
                                   Text(
                                     '${last.heat.label}  •  last shot ${last.value}',
-                                    style: const TextStyle(
-                                      color: GameColors.gold,
+                                    style: TextStyle(
+                                      color: GameColors.readable(GameColors.gold),
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -422,7 +422,7 @@ class _PlayScreenState extends State<PlayScreen>
                                       ),
                                       child: Text(
                                         '${guess.value} ${guess.direction.arrow}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: GameColors.text,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -448,7 +448,7 @@ class _PlayScreenState extends State<PlayScreen>
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF070B1A),
+                                color: GameColors.inputFill,
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
                                   color: _error == null
@@ -499,7 +499,7 @@ class _PlayScreenState extends State<PlayScreen>
                   NeonButton(
                     label: 'LOCK IN',
                     onPressed: _busy || engine.isOver ? null : _submit,
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                   ),
                 ],
               ),
@@ -532,13 +532,13 @@ class _HintCard extends StatelessWidget {
         children: [
           Text(
             fresh ? 'NEW INTEL UNLOCKED' : 'INTEL',
-            style: hudLabelStyle(color: GameColors.gold, size: 10),
+            style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
           ),
           const SizedBox(height: 4),
           for (final hint in hints)
             Text(
               '• $hint',
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.text,
                 fontWeight: FontWeight.w600,
                 height: 1.35,

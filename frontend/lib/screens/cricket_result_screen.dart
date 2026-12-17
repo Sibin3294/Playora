@@ -83,7 +83,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
               children: [
                 Text(
                   '${result.format.label} SCORECARD',
-                  style: hudLabelStyle(color: GameColors.lime, size: 12),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                 ),
                 const SizedBox(height: 10),
                 Expanded(
@@ -132,7 +132,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                                             ? 'A CLASSIC TIE'
                                             : 'KEEP YOUR HEAD UP'),
                                     textAlign: TextAlign.center,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.text,
                                       fontSize: 30,
                                       fontWeight: FontWeight.w900,
@@ -147,7 +147,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                                             ? 'Neither side blinked. Honours shared at stumps.'
                                             : 'The rivalry XI got home today. Reset, rebuild, and come back stronger next fixture.'),
                                     textAlign: TextAlign.center,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.mute,
                                       height: 1.4,
                                     ),
@@ -156,7 +156,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                                   Text(
                                     result.matchSummary,
                                     textAlign: TextAlign.center,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.text,
                                       fontWeight: FontWeight.w800,
                                       height: 1.35,
@@ -171,8 +171,8 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                       const SizedBox(height: 14),
                       Text(
                         result.venue.headline,
-                        style: const TextStyle(
-                          color: GameColors.lime,
+                        style: TextStyle(
+                          color: GameColors.readable(GameColors.lime),
                           fontWeight: FontWeight.w800,
                           fontSize: 13,
                         ),
@@ -180,7 +180,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                       const SizedBox(height: 4),
                       Text(
                         result.tossSummary,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.mute,
                           fontSize: 13,
                         ),
@@ -230,7 +230,7 @@ class _CricketResultScreenState extends State<CricketResultScreen>
                 const SizedBox(height: 12),
                 NeonButton(
                   label: 'BACK TO THE PAVILION',
-                  color: GameColors.lime,
+                  color: GameColors.readable(GameColors.lime),
                   onPressed: _leave,
                 ),
               ],
@@ -266,7 +266,7 @@ class _PointsTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '$points',
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontSize: 28,
               fontWeight: FontWeight.w900,
@@ -275,7 +275,7 @@ class _PointsTile extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             score,
-            style: const TextStyle(color: GameColors.mute, fontSize: 12),
+            style: TextStyle(color: GameColors.mute, fontSize: 12),
           ),
           const SizedBox(height: 4),
           Text(
@@ -304,12 +304,12 @@ class _InningsPanel extends StatelessWidget {
         children: [
           Text(
             '$title • ${card.teamName}',
-            style: hudLabelStyle(color: GameColors.cyan, size: 10),
+            style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
           ),
           const SizedBox(height: 6),
           Text(
             '${card.runs}/${card.wickets} in ${card.oversLabel} overs  •  Fantasy ${card.totalFantasy}',
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w800,
             ),
@@ -325,7 +325,7 @@ class _InningsPanel extends StatelessWidget {
                   Expanded(
                     child: Text(
                       batter.player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
@@ -336,12 +336,12 @@ class _InningsPanel extends StatelessWidget {
                     '${batter.runs} (${batter.balls})'
                     '${batter.out ? '' : batter.balls > 0 ? '*' : ''}'
                     '${batter.dismissal.isNotEmpty ? '  ${batter.dismissal}' : ''}',
-                    style: const TextStyle(color: GameColors.mute, fontSize: 11),
+                    style: TextStyle(color: GameColors.mute, fontSize: 11),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     '+${batter.fantasyPoints}',
-                    style: hudLabelStyle(color: GameColors.gold, size: 9),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 9),
                   ),
                 ],
               ),
@@ -358,7 +358,7 @@ class _InningsPanel extends StatelessWidget {
                   Expanded(
                     child: Text(
                       bowler.player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
@@ -367,12 +367,12 @@ class _InningsPanel extends StatelessWidget {
                   ),
                   Text(
                     '${bowler.overs.toStringAsFixed(1)}-${bowler.maidens}-${bowler.runsConceded}-${bowler.wickets}',
-                    style: const TextStyle(color: GameColors.mute, fontSize: 12),
+                    style: TextStyle(color: GameColors.mute, fontSize: 12),
                   ),
                   const SizedBox(width: 10),
                   Text(
                     '+${bowler.fantasyPoints}',
-                    style: hudLabelStyle(color: GameColors.gold, size: 9),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 9),
                   ),
                 ],
               ),

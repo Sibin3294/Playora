@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:guess_game/theme/app_theme_controller.dart';
 import 'package:guess_game/theme/game_theme.dart';
 
 class GameBackground extends StatefulWidget {
@@ -44,19 +45,20 @@ class _GameBackgroundState extends State<GameBackground>
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppThemeController.instance.palette;
     return ColoredBox(
       color: GameColors.voidBg,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: RadialGradient(
-                center: Alignment(0, -0.65),
+                center: const Alignment(0, -0.65),
                 radius: 1.15,
                 colors: [
-                  Color(0xFF2A1258),
-                  Color(0xFF0C1230),
+                  palette.bgTop,
+                  palette.bgMid,
                   GameColors.voidBg,
                 ],
               ),
@@ -69,18 +71,22 @@ class _GameBackgroundState extends State<GameBackground>
                 painter: _StarfieldPainter(
                   stars: _stars,
                   t: _controller.value * 2 * pi,
+                  opacityScale: palette.starOpacity,
+                  starColor: AppThemeController.instance.isLight
+                      ? const Color(0xFF3D5A80)
+                      : Colors.white,
                 ),
               );
             },
           ),
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
                   Colors.transparent,
-                  Color(0x66050713),
+                  palette.bgBottomFade,
                 ],
               ),
             ),
@@ -109,10 +115,17 @@ class _Star {
 }
 
 class _StarfieldPainter extends CustomPainter {
-  const _StarfieldPainter({required this.stars, required this.t});
+  const _StarfieldPainter({
+    required this.stars,
+    required this.t,
+    required this.opacityScale,
+    required this.starColor,
+  });
 
   final List<_Star> stars;
   final double t;
+  final double opacityScale;
+  final Color starColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -120,7 +133,7 @@ class _StarfieldPainter extends CustomPainter {
     for (final star in stars) {
       final twinkle =
           0.35 + 0.65 * (0.5 + 0.5 * sin(t * star.speed + star.phase));
-      paint.color = Colors.white.withOpacity(twinkle);
+      paint.color = starColor.withOpacity(twinkle * opacityScale);
       canvas.drawCircle(
         Offset(star.dx * size.width, star.dy * size.height),
         star.radius,
@@ -131,5 +144,7 @@ class _StarfieldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StarfieldPainter oldDelegate) =>
-      oldDelegate.t != t;
+      oldDelegate.t != t ||
+      oldDelegate.opacityScale != opacityScale ||
+      oldDelegate.starColor != starColor;
 }

@@ -165,12 +165,12 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
               children: [
                 Text(
                   '${result.format.label} LIVE',
-                  style: hudLabelStyle(color: GameColors.lime, size: 12),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   _phaseTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -180,7 +180,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                 const SizedBox(height: 6),
                 Text(
                   _phaseSubtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.mute,
                     height: 1.4,
                   ),
@@ -196,7 +196,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                             (result.userBattedFirst
                                 ? result.userTeamName
                                 : result.cpuTeamName),
-                        style: hudLabelStyle(color: GameColors.lime, size: 10),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 10),
                       ),
                       const SizedBox(height: 10),
                       Text(
@@ -205,7 +205,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                                 ? 'TOSS IN PROGRESS'
                                 : '${first.runs}/${first.wickets} (${first.oversLabel} ov)'),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GameColors.text,
                           fontSize: 36,
                           fontWeight: FontWeight.w900,
@@ -217,7 +217,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                         Text(
                           'CRR ${pulse.runRate.toStringAsFixed(2)}'
                           '${pulse.requiredRunRate != null ? '  •  RRR ${pulse.requiredRunRate!.clamp(0, 36).toStringAsFixed(2)}' : ''}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.mute,
                             fontWeight: FontWeight.w700,
                           ),
@@ -231,8 +231,8 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                       ] else if (isBreak) ...[
                         Text(
                           'Target for the chase: ${first.runs + 1}',
-                          style: const TextStyle(
-                            color: GameColors.gold,
+                          style: TextStyle(
+                            color: GameColors.readable(GameColors.gold),
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -252,13 +252,13 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                       children: [
                         Text(
                           'OVER ${pulse.overNumber}',
-                          style: hudLabelStyle(color: GameColors.cyan, size: 10),
+                          style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
                         ),
                         const Spacer(),
                         Text(
                           '+${pulse.runsInOver}'
                           '${pulse.wicketsInOver > 0 ? ' & ${pulse.wicketsInOver} W' : ''}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.text,
                             fontWeight: FontWeight.w900,
                             fontSize: 18,
@@ -309,7 +309,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                   const SizedBox(height: 14),
                   NeonButton(
                     label: 'START THE CHASE',
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     onPressed: _beginSecondInnings,
                   ),
                 ],
@@ -318,7 +318,7 @@ class _CricketMatchScreenState extends State<CricketMatchScreen> {
                   Text(
                     'STUMPS… PREPARING THE RESULT',
                     textAlign: TextAlign.center,
-                    style: hudLabelStyle(color: GameColors.gold, size: 10),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                   ),
                 ],
               ],

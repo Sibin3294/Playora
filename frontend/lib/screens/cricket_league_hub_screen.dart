@@ -75,7 +75,7 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                         }
                         Navigator.of(context).maybePop();
                       },
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
@@ -84,14 +84,14 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                       naming
                           ? _competition!.name.toUpperCase()
                           : 'LEAGUES',
-                      style: hudLabelStyle(color: GameColors.lime, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
                   naming ? 'NAME YOUR\nTEAM' : 'PICK A\nCOMPETITION',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 34,
                     height: 1.05,
@@ -104,7 +104,7 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                   naming
                       ? 'Enter as a brand-new side and take on every franchise in the league.'
                       : 'Start with the IPL. More leagues can join this shelf later.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.mute,
                     height: 1.4,
                   ),
@@ -124,14 +124,14 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                                   Text(
                                     'YOUR NEW FRANCHISE',
                                     style: hudLabelStyle(
-                                      color: GameColors.gold,
+                                      color: GameColors.readable(GameColors.gold),
                                       size: 10,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
                                   TextField(
                                     controller: _nameController,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.text,
                                       fontWeight: FontWeight.w800,
                                       fontSize: 18,
@@ -148,11 +148,11 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                                     decoration: InputDecoration(
                                       counterStyle: hudLabelStyle(size: 9),
                                       hintText: 'Playora XI',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: GameColors.mute,
                                       ),
                                       filled: true,
-                                      fillColor: const Color(0xFF10182E),
+                                      fillColor: GameColors.inputFill,
                                       contentPadding:
                                           const EdgeInsets.symmetric(
                                         horizontal: 14,
@@ -160,14 +160,14 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                                       ),
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: GameColors.panelBorder,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
-                                        borderSide: const BorderSide(
-                                          color: GameColors.lime,
+                                        borderSide: BorderSide(
+                                          color: GameColors.readable(GameColors.lime),
                                           width: 1.4,
                                         ),
                                       ),
@@ -178,14 +178,14 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                                   Text(
                                     'Short code: ${buildUserLeagueTeam(_nameController.text).shortName}',
                                     style: hudLabelStyle(
-                                      color: GameColors.cyan,
+                                      color: GameColors.readable(GameColors.cyan),
                                       size: 9,
                                     ),
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
                                     'You will draft an XI from IPL packs, then face all ${_competition!.teams.length} franchises in the league table.',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.mute,
                                       height: 1.4,
                                     ),
@@ -196,7 +196,7 @@ class _CricketLeagueHubScreenState extends State<CricketLeagueHubScreen> {
                             const SizedBox(height: 20),
                             NeonButton(
                               label: 'START DRAFT',
-                              color: GameColors.lime,
+                              color: GameColors.readable(GameColors.lime),
                               onPressed: _startDraft,
                             ),
                           ],
@@ -245,7 +245,7 @@ class _LeagueTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     competition.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.text,
                       fontWeight: FontWeight.w900,
                       fontSize: 20,
@@ -254,14 +254,14 @@ class _LeagueTile extends StatelessWidget {
                 ),
                 Text(
                   '${competition.teams.length}+1 TEAMS',
-                  style: hudLabelStyle(color: GameColors.lime, size: 9),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 9),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
               competition.tagline,
-              style: const TextStyle(color: GameColors.mute, height: 1.35),
+              style: TextStyle(color: GameColors.mute, height: 1.35),
             ),
           ],
         ),

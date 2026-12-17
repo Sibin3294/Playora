@@ -89,12 +89,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       children: [
                         IconButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_back_rounded,
                             color: GameColors.mute,
                           ),
                         ),
-                        const Expanded(
+                        Expanded(
                           child: Text(
                             'PLAY HISTORY',
                             textAlign: TextAlign.center,
@@ -140,7 +140,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           child: _StatTile(
                             title: 'WINS',
                             value: '$wins',
-                            color: GameColors.lime,
+                            color: GameColors.readable(GameColors.lime),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -154,7 +154,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                         .split(' ')
                                         .first ??
                                     'GAME'),
-                            color: GameColors.cyan,
+                            color: GameColors.readable(GameColors.cyan),
                           ),
                         ),
                       ],
@@ -162,9 +162,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     const SizedBox(height: 16),
                     Expanded(
                       child: _loading
-                          ? const Center(
+                          ? Center(
                               child: CircularProgressIndicator(
-                                color: GameColors.cyan,
+                                color: GameColors.readable(GameColors.cyan),
                               ),
                             )
                           : entries.isEmpty
@@ -204,15 +204,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
           backgroundColor: GameColors.panelSolid,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
-            side: const BorderSide(color: GameColors.panelBorder),
+            side: BorderSide(color: GameColors.panelBorder),
           ),
           title: Text(
             'CLEAR HISTORY?',
-            style: hudLabelStyle(color: GameColors.coral, size: 14),
+            style: hudLabelStyle(color: GameColors.readable(GameColors.coral), size: 14),
           ),
           content: Text(
             'This removes recorded plays for $filterLabel on this device.',
-            style: const TextStyle(color: GameColors.mute, height: 1.4),
+            style: TextStyle(color: GameColors.mute, height: 1.4),
           ),
           actions: [
             TextButton(
@@ -222,7 +222,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             TextButton(
               onPressed: () => Navigator.pop(context, true),
               child:
-                  Text('CLEAR', style: hudLabelStyle(color: GameColors.coral)),
+                  Text('CLEAR', style: hudLabelStyle(color: GameColors.readable(GameColors.coral))),
             ),
           ],
         );
@@ -258,7 +258,7 @@ class _FilterBar extends StatelessWidget {
           decoration: panelDecoration(),
           child: Row(
             children: [
-              const Icon(Icons.filter_list_rounded, color: GameColors.cyan),
+              Icon(Icons.filter_list_rounded, color: GameColors.readable(GameColors.cyan)),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -271,7 +271,7 @@ class _FilterBar extends StatelessWidget {
                           ? 'All games'
                           : (GameCatalog.gameById(selectedGameId!)?.title ??
                               'Selected game'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GameColors.text,
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
@@ -280,7 +280,7 @@ class _FilterBar extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: GameColors.mute,
               ),
@@ -308,7 +308,7 @@ class _FilterBar extends StatelessWidget {
               children: [
                 Text(
                   'FILTER BY GAME',
-                  style: hudLabelStyle(color: GameColors.cyan, size: 11),
+                  style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 11),
                 ),
                 const SizedBox(height: 12),
                 _FilterOption(
@@ -358,7 +358,7 @@ class _FilterOption extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           color: selected
               ? GameColors.cyan.withOpacity(0.12)
-              : const Color(0xFF10162C),
+              : GameColors.inputFill,
           border: Border.all(color: accent.withOpacity(selected ? 1 : 0.3)),
         ),
         child: Row(
@@ -373,7 +373,7 @@ class _FilterOption extends StatelessWidget {
               ),
             ),
             if (selected)
-              const Icon(Icons.check_rounded, color: GameColors.cyan, size: 20),
+              Icon(Icons.check_rounded, color: GameColors.readable(GameColors.cyan), size: 20),
           ],
         ),
       ),
@@ -385,12 +385,12 @@ class _StatTile extends StatelessWidget {
   const _StatTile({
     required this.title,
     required this.value,
-    this.color = GameColors.text,
+    this.color,
   });
 
   final String title;
   final String value;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -406,7 +406,7 @@ class _StatTile extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: color,
+              color: color ?? GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 18,
             ),
@@ -432,8 +432,8 @@ class _EmptyLog extends StatelessWidget {
           children: [
             Text(
               filtered ? 'NO MATCHES' : 'NO PLAYS YET',
-              style: const TextStyle(
-                color: GameColors.gold,
+              style: TextStyle(
+                color: GameColors.readable(GameColors.gold),
                 fontWeight: FontWeight.w900,
                 letterSpacing: 3,
                 fontSize: 18,
@@ -445,7 +445,7 @@ class _EmptyLog extends StatelessWidget {
                   ? 'Nothing recorded for this game yet. Play a round and it will show up here.'
                   : 'Finish any game — Number Hunter, Cricket, Face Reveal, or Stat Battle — and it lands here.',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.mute,
                 height: 1.45,
                 fontSize: 15,
@@ -505,7 +505,7 @@ class _HistoryCard extends StatelessWidget {
                   child: Text(
                     entry.gameTitle,
                     overflow: TextOverflow.ellipsis,
-                    style: hudLabelStyle(color: GameColors.cyan, size: 10),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.cyan), size: 10),
                   ),
                 ),
               ],
@@ -525,7 +525,7 @@ class _HistoryCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             entry.headline,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 18,
@@ -536,7 +536,7 @@ class _HistoryCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               entry.summary,
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.mute,
                 fontWeight: FontWeight.w600,
                 height: 1.35,

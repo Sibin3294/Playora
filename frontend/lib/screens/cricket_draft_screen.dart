@@ -142,16 +142,16 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
           backgroundColor: GameColors.panelSolid,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-            side: const BorderSide(color: GameColors.panelBorder),
+            side: BorderSide(color: GameColors.panelBorder),
           ),
           title: Text(
             'OVERSEAS LIMIT',
-            style: hudLabelStyle(color: GameColors.magenta, size: 12),
+            style: hudLabelStyle(color: GameColors.readable(GameColors.magenta), size: 12),
           ),
           content: Text(
             'Only $cap overseas players are allowed in your XI. '
             'You already have $cap. Pick a domestic player instead.',
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               height: 1.4,
             ),
@@ -161,7 +161,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
               onPressed: () => Navigator.of(ctx).pop(),
               child: Text(
                 'OK',
-                style: hudLabelStyle(color: GameColors.lime, size: 11),
+                style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 11),
               ),
             ),
           ],
@@ -250,14 +250,14 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                       onPressed: _busy || _spinning
                           ? null
                           : () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
                     ),
                     Text(
                       widget.headline ?? '${widget.format.label} DRAFT',
-                      style: hudLabelStyle(color: GameColors.lime, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                     ),
                     const Spacer(),
                     if (widget.maxOverseas != null) ...[
@@ -276,7 +276,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                       _draft.isComplete
                           ? 'XI READY'
                           : 'SPIN ${_draft.spinNumber}/11',
-                      style: hudLabelStyle(color: GameColors.gold, size: 10),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 10),
                     ),
                   ],
                 ),
@@ -312,12 +312,12 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                 ),
                 const SizedBox(height: 10),
                 if (_busy)
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          CircularProgressIndicator(color: GameColors.lime),
+                          CircularProgressIndicator(color: GameColors.readable(GameColors.lime)),
                           SizedBox(height: 16),
                           Text(
                             'RIVAL XI LOCKING IN… TOSS COMING UP',
@@ -352,12 +352,12 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                             Text(
                               'SPIN ${_draft.spinNumber}',
                               style: hudLabelStyle(
-                                color: GameColors.lime,
+                                color: GameColors.readable(GameColors.lime),
                                 size: 12,
                               ),
                             ),
                             const SizedBox(height: 12),
-                            const Text(
+                            Text(
                               'Spin the national packs. Watch the reel, then claim one player for an open role.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -368,7 +368,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                             const SizedBox(height: 18),
                             NeonButton(
                               label: 'SPIN TEAM',
-                              color: GameColors.lime,
+                              color: GameColors.readable(GameColors.lime),
                               onPressed: _spin,
                             ),
                           ],
@@ -379,7 +379,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                 ] else ...[
                   Text(
                     '${offer.team.name.toUpperCase()} PACK',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.text,
                       fontWeight: FontWeight.w900,
                       fontSize: 22,
@@ -453,7 +453,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                                           Text(
                                             'OVR ${player.overall}',
                                             style: hudLabelStyle(
-                                              color: GameColors.gold,
+                                              color: GameColors.readable(GameColors.gold),
                                               size: 9,
                                             ),
                                           ),
@@ -462,7 +462,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                                             Icon(
                                               Icons.flight_rounded,
                                               size: 16,
-                                              color: GameColors.magenta
+                                              color: GameColors.readable(GameColors.magenta)
                                                   .withOpacity(
                                                 blocked ? 0.55 : 1,
                                               ),
@@ -473,7 +473,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                                       const SizedBox(height: 6),
                                       Text(
                                         'BAT ${player.batRating}  •  BOWL ${player.bowlRating}  •  FIELD ${player.fieldRating}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: GameColors.mute,
                                           fontSize: 12,
                                         ),
@@ -544,7 +544,7 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                   const SizedBox(height: 12),
                   NeonButton(
                     label: 'LOCK PICK',
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     onPressed: _confirmPick,
                   ),
                 ],
@@ -553,8 +553,8 @@ class _CricketDraftScreenState extends State<CricketDraftScreen> {
                   Text(
                     _error!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: GameColors.coral,
+                    style: TextStyle(
+                      color: GameColors.readable(GameColors.coral),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -598,7 +598,7 @@ class _TeamSpinView extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             'Spin $spinNumber of 11',
-            style: const TextStyle(color: GameColors.mute, fontSize: 12),
+            style: TextStyle(color: GameColors.mute, fontSize: 12),
           ),
           const Spacer(),
           AnimatedSwitcher(
@@ -623,7 +623,7 @@ class _TeamSpinView extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xFF10182E),
+                    color: GameColors.inputFill,
                     border: Border.all(color: accent, width: 2.4),
                     boxShadow: [
                       BoxShadow(
@@ -647,7 +647,7 @@ class _TeamSpinView extends StatelessWidget {
                 Text(
                   name,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontSize: 26,
                     fontWeight: FontWeight.w900,
@@ -663,7 +663,7 @@ class _TeamSpinView extends StatelessWidget {
                 ? 'Opening the ${team?.shortName ?? ''} pack…'
                 : 'Watch the reel — one nation will land for this pick.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.mute,
               height: 1.35,
             ),

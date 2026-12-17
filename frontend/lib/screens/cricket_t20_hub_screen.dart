@@ -29,7 +29,7 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
       maybeShowFirstRunIntro(
         context,
         id: FirstRunStore.cricketBattleId,
-        pages: const [
+        pages: [
           FirstRunPage(
             title: 'CHOOSE YOUR BATTLE',
             body:
@@ -65,7 +65,7 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
                     IconButton(
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
@@ -73,7 +73,7 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
                     Expanded(
                       child: Text(
                         'T20 ARENA',
-                        style: hudLabelStyle(color: GameColors.lime, size: 12),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                       ),
                     ),
                     TextButton(
@@ -87,13 +87,13 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
                       ),
                       child: Text(
                         'GAME RULES',
-                        style: hudLabelStyle(color: GameColors.gold, size: 11),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 11),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'CHOOSE YOUR\nBATTLE',
                   style: TextStyle(
                     color: GameColors.text,
@@ -104,7 +104,7 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'Face the system, invite a friend to a private room, or enter a league season for the cup.',
                   style: TextStyle(
                     color: GameColors.mute,
@@ -135,6 +135,8 @@ class _CricketT20HubScreenState extends State<CricketT20HubScreen> {
                         message:
                             'Share a room code with a friend and play T20 head-to-head.',
                         accent: GameColors.gold,
+                        introducedAt:
+                            FirstRunStore.tipPrivateRoomIntroducedAt,
                         child: _ModeCard(
                           title: 'PRIVATE ROOM',
                           subtitle:
@@ -195,13 +197,13 @@ void _showGameRules(BuildContext context) {
                   Expanded(
                     child: Text(
                       'GAMEPLAY RULES',
-                      style: hudLabelStyle(color: GameColors.gold, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                     ),
                   ),
                   IconButton(
                     tooltip: 'Close',
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
                       color: GameColors.mute,
                     ),
@@ -211,7 +213,7 @@ void _showGameRules(BuildContext context) {
               const SizedBox(height: 8),
               Expanded(
                 child: ListView(
-                  children: const [
+                  children: [
                     _RulesSection(
                       title: 'SHARED BASICS',
                       accent: GameColors.cyan,
@@ -261,7 +263,7 @@ void _showGameRules(BuildContext context) {
               const SizedBox(height: 12),
               NeonButton(
                 label: 'GOT IT',
-                color: GameColors.gold,
+                color: GameColors.readable(GameColors.gold),
                 height: 48,
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -312,7 +314,7 @@ class _RulesSection extends StatelessWidget {
                 Expanded(
                   child: Text(
                     bullet,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GameColors.mute,
                       height: 1.4,
                       fontSize: 14,
@@ -353,7 +355,7 @@ class _ModeCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: GameColors.text,
               fontWeight: FontWeight.w900,
               fontSize: 22,
@@ -363,7 +365,7 @@ class _ModeCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             subtitle,
-            style: const TextStyle(color: GameColors.mute, height: 1.4),
+            style: TextStyle(color: GameColors.mute, height: 1.4),
           ),
           const SizedBox(height: 16),
           NeonButton(

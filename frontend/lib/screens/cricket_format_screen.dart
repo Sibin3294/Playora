@@ -27,19 +27,19 @@ class CricketFormatScreen extends StatelessWidget {
                     IconButton(
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
                     ),
                     Text(
                       'CRICKET DRAFT',
-                      style: hudLabelStyle(color: GameColors.lime, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.lime), size: 12),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'PICK YOUR\nFORMAT',
                   style: TextStyle(
                     color: GameColors.text,
@@ -50,7 +50,7 @@ class CricketFormatScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'Pick a format, then choose a one-off system match or a full league season.',
                   style: TextStyle(
                     color: GameColors.mute,
@@ -112,7 +112,7 @@ class _FormatTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   format.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.text,
                     fontWeight: FontWeight.w900,
                     fontSize: 24,
@@ -134,7 +134,7 @@ class _FormatTile extends StatelessWidget {
             live
                 ? '${format.overs} overs a side. Exhibition fixtures or league cups.'
                 : 'Coming in a later competition drop.',
-            style: const TextStyle(color: GameColors.mute, height: 1.4),
+            style: TextStyle(color: GameColors.mute, height: 1.4),
           ),
           const SizedBox(height: 16),
           NeonButton(

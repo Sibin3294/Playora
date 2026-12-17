@@ -58,7 +58,7 @@ class GameCatalog {
       id: 'number',
       title: 'NUMBER GAMES',
       subtitle: 'Logic, range, and sharp guesses.',
-      accent: GameColors.cyan,
+      accent: GameColors.cyanNeon,
       icon: Icons.tag_rounded,
       games: [
         CatalogGame(
@@ -73,7 +73,7 @@ class GameCatalog {
       id: 'sports',
       title: 'SPORTS',
       subtitle: 'Match-day calls and live plays.',
-      accent: GameColors.lime,
+      accent: GameColors.limeNeon,
       icon: Icons.sports_cricket_rounded,
       games: [
         CatalogGame(
@@ -88,7 +88,7 @@ class GameCatalog {
       id: 'puzzles',
       title: 'PUZZLES',
       subtitle: 'Reveal, guess, and sharp eyes.',
-      accent: GameColors.violet,
+      accent: GameColors.violetNeon,
       icon: Icons.extension_rounded,
       games: [
         CatalogGame(
@@ -103,7 +103,7 @@ class GameCatalog {
       id: 'cards',
       title: 'CARD GAMES',
       subtitle: 'Stats, calls, and deck battles.',
-      accent: GameColors.magenta,
+      accent: GameColors.magentaNeon,
       icon: Icons.style_rounded,
       games: [
         CatalogGame(

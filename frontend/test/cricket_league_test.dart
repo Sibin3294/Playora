@@ -32,4 +32,19 @@ void main() {
     expect(xi.picks.length, 11);
     expect(xi.players.map((p) => p.id).toSet().length, 11);
   });
+
+  test('franchise XI still completes when draft took locals and overseas capped',
+      () {
+    final csk = iplTeams.firstWhere((team) => team.id == 'csk');
+    final domestic = csk.players.where((p) => !p.isOverseas).toList();
+    // Simulate a human draft that consumed most domestic CSK names.
+    final exclude = domestic.take((domestic.length - 1).clamp(0, domestic.length)).map((p) => p.id).toSet();
+
+    final xi = DraftEngine.buildFranchiseXi(
+      csk,
+      excludePlayerIds: exclude,
+      maxOverseas: iplCompetition.maxOverseasPlayers,
+    );
+    expect(xi.picks.length, 11);
+  });
 }

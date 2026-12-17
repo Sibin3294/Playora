@@ -112,13 +112,13 @@ class _SplashScreenState extends State<SplashScreen>
                         Text(
                           AppBrand.shortTag,
                           style: TextStyle(
-                            color: GameColors.cyan.withOpacity(0.95),
+                            color: GameColors.readable(GameColors.cyan).withOpacity(0.95),
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 4,
                           ),
                         ),
-                        const Text(
+                        Text(
                           AppBrand.name,
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -134,7 +134,7 @@ class _SplashScreenState extends State<SplashScreen>
                           AppBrand.tagline.toUpperCase(),
                           textAlign: TextAlign.center,
                           style: hudLabelStyle(
-                            color: GameColors.gold.withOpacity(0.9),
+                            color: GameColors.readable(GameColors.gold).withOpacity(0.9),
                             size: 10,
                           ),
                         ),
@@ -147,7 +147,7 @@ class _SplashScreenState extends State<SplashScreen>
                               value: _controller.value,
                               minHeight: 3,
                               backgroundColor: GameColors.panelBorder,
-                              color: GameColors.cyan,
+                              color: GameColors.readable(GameColors.cyan),
                             ),
                           ),
                         ),

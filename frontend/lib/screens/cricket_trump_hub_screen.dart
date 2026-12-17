@@ -84,19 +84,19 @@ class _CricketTrumpHubScreenState extends State<CricketTrumpHubScreen> {
                     IconButton(
                       tooltip: 'Back',
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back_rounded,
                         color: GameColors.mute,
                       ),
                     ),
                     Text(
                       'STAT BATTLE',
-                      style: hudLabelStyle(color: GameColors.magenta, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.magenta), size: 12),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Level Progression',
                   style: TextStyle(
                     color: GameColors.text,
@@ -108,7 +108,7 @@ class _CricketTrumpHubScreenState extends State<CricketTrumpHubScreen> {
                 const SizedBox(height: 8),
                 Text(
                   'Win a level to unlock the next. Each advance adds more stats and a bigger deck (max ${TrumpLevels.maxStats} stats / ${TrumpLevels.maxCards} cards).',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GameColors.mute,
                     height: 1.35,
                   ),
@@ -116,9 +116,9 @@ class _CricketTrumpHubScreenState extends State<CricketTrumpHubScreen> {
                 const SizedBox(height: 16),
                 Expanded(
                   child: _loading
-                      ? const Center(
+                      ? Center(
                           child: CircularProgressIndicator(
-                            color: GameColors.magenta,
+                            color: GameColors.readable(GameColors.magenta),
                           ),
                         )
                       : ListView.separated(
@@ -207,24 +207,24 @@ class _LevelTile extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (!unlocked)
-                  const Icon(Icons.lock_rounded, color: GameColors.mute, size: 18)
+                  Icon(Icons.lock_rounded, color: GameColors.mute, size: 18)
                 else if (cleared)
-                  const Icon(
+                  Icon(
                     Icons.check_circle_rounded,
-                    color: GameColors.lime,
+                    color: GameColors.readable(GameColors.lime),
                     size: 18,
                   )
                 else if (needsPick)
                   Text(
                     'PICK STATS',
-                    style: hudLabelStyle(color: GameColors.gold, size: 9),
+                    style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 9),
                   ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
               isFinal ? 'Final challenge' : 'Battle the CPU',
-              style: const TextStyle(
+              style: TextStyle(
                 color: GameColors.text,
                 fontWeight: FontWeight.w900,
                 fontSize: 18,
@@ -235,7 +235,7 @@ class _LevelTile extends StatelessWidget {
               '$stats stats  ·  $cards cards in deck'
               '${level == 1 ? '  ·  starter pack' : ''}'
               '${level > 1 ? '  ·  +${TrumpLevels.picksNeededForLevel(level)} new stats' : ''}',
-              style: const TextStyle(color: GameColors.mute, fontSize: 13),
+              style: TextStyle(color: GameColors.mute, fontSize: 13),
             ),
             if (bestTime != null || lastTime != null) ...[
               const SizedBox(height: 8),
@@ -244,8 +244,8 @@ class _LevelTile extends StatelessWidget {
                     ? 'Best win ${TrumpProgression.formatDuration(bestTime!)}'
                         '${lastTime != null && lastTime != bestTime ? '  ·  last ${TrumpProgression.formatDuration(lastTime!)}' : ''}'
                     : 'Last win ${TrumpProgression.formatDuration(lastTime!)}',
-                style: const TextStyle(
-                  color: GameColors.gold,
+                style: TextStyle(
+                  color: GameColors.readable(GameColors.gold),
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                 ),

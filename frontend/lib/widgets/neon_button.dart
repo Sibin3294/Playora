@@ -7,7 +7,7 @@ class NeonButton extends StatefulWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = GameColors.cyan,
+    this.color,
     this.expanded = true,
     this.outlined = false,
     this.height = 56,
@@ -15,7 +15,7 @@ class NeonButton extends StatefulWidget {
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+  final Color? color;
   final bool expanded;
   final bool outlined;
   final double height;
@@ -30,6 +30,7 @@ class _NeonButtonState extends State<NeonButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
+    final color = widget.color ?? GameColors.cyan;
     final button = Semantics(
       button: true,
       label: widget.label,
@@ -56,20 +57,20 @@ class _NeonButtonState extends State<NeonButton> {
               decoration: widget.outlined
                   ? BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
-                      color: widget.color.withOpacity(0.08),
-                      border: Border.all(color: widget.color, width: 1.6),
+                      color: color.withOpacity(0.08),
+                      border: Border.all(color: color, width: 1.6),
                     )
                   : BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
                       gradient: LinearGradient(
                         colors: [
-                          widget.color.withOpacity(0.95),
-                          Color.lerp(widget.color, GameColors.violet, 0.45)!,
+                          color.withOpacity(0.95),
+                          Color.lerp(color, GameColors.violet, 0.45)!,
                         ],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: widget.color.withOpacity(0.45),
+                          color: color.withOpacity(0.45),
                           blurRadius: 22,
                           offset: const Offset(0, 8),
                         ),
@@ -78,8 +79,7 @@ class _NeonButtonState extends State<NeonButton> {
               child: Text(
                 widget.label,
                 style: TextStyle(
-                  color:
-                      widget.outlined ? widget.color : const Color(0xFF071018),
+                  color: widget.outlined ? color : const Color(0xFF071018),
                   fontWeight: FontWeight.w900,
                   fontSize: 16,
                   letterSpacing: 2.6,

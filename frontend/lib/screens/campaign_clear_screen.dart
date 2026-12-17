@@ -109,7 +109,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                   children: [
                     Text(
                       'CAMPAIGN COMPLETE',
-                      style: hudLabelStyle(color: GameColors.gold, size: 12),
+                      style: hudLabelStyle(color: GameColors.readable(GameColors.gold), size: 12),
                     ),
                     Expanded(
                       child: SingleChildScrollView(
@@ -135,18 +135,18 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                       ],
                                     ),
                                     border: Border.all(
-                                      color: GameColors.gold,
+                                      color: GameColors.readable(GameColors.gold),
                                       width: 3,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
                                         color:
-                                            GameColors.gold.withOpacity(0.55),
+                                            GameColors.readable(GameColors.gold).withOpacity(0.55),
                                         blurRadius: glow,
                                         spreadRadius: 8,
                                       ),
                                       BoxShadow(
-                                        color: GameColors.magenta
+                                        color: GameColors.readable(GameColors.magenta)
                                             .withOpacity(0.35),
                                         blurRadius: glow + 16,
                                       ),
@@ -155,24 +155,24 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                   child: child,
                                 );
                               },
-                              child: const Icon(
+                              child: Icon(
                                 Icons.workspace_premium_rounded,
                                 size: 84,
                                 color: Color(0xFF071018),
                               ),
                             ),
                             const SizedBox(height: 22),
-                            const Text(
+                            Text(
                               'LEGEND',
                               style: TextStyle(
-                                color: GameColors.gold,
+                                color: GameColors.readable(GameColors.gold),
                                 fontSize: 46,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 8,
                               ),
                             ),
                             const SizedBox(height: 8),
-                            const Text(
+                            Text(
                               'You cleared every hunt.\nThe last number could not hide.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -221,12 +221,12 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                   Text(
                                     'PHANTOM NUMBER',
                                     style:
-                                        hudLabelStyle(color: GameColors.gold),
+                                        hudLabelStyle(color: GameColors.readable(GameColors.gold)),
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
                                     '${widget.engine.secretNumber}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.text,
                                       fontSize: 56,
                                       fontWeight: FontWeight.w900,
@@ -235,7 +235,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                   ),
                                   Text(
                                     'Cracked in ${widget.engine.attemptsUsed} of ${widget.engine.maxAttempts} shots',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.mute,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -243,8 +243,8 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                   const SizedBox(height: 12),
                                   Text(
                                     '+${widget.points} PTS',
-                                    style: const TextStyle(
-                                      color: GameColors.gold,
+                                    style: TextStyle(
+                                      color: GameColors.readable(GameColors.gold),
                                       fontWeight: FontWeight.w900,
                                       fontSize: 24,
                                       letterSpacing: 2,
@@ -255,7 +255,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                     Text(
                                       'CAMPAIGN BONUS +${widget.bonus}',
                                       style: hudLabelStyle(
-                                        color: GameColors.lime,
+                                        color: GameColors.readable(GameColors.lime),
                                         size: 11,
                                       ),
                                     ),
@@ -263,7 +263,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                                   const SizedBox(height: 6),
                                   Text(
                                     '${widget.totalPoints} TOTAL POINTS',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: GameColors.mute,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -272,7 +272,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                               ),
                             ),
                             const SizedBox(height: 18),
-                            const Text(
+                            Text(
                               'A true hunter does not stop. Run the grid again, or rest as a legend.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -287,7 +287,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                     ),
                     NeonButton(
                       label: 'PLAY PHANTOM AGAIN',
-                      color: GameColors.gold,
+                      color: GameColors.readable(GameColors.gold),
                       onPressed: () => _afterWinLeave(() {
                         Navigator.of(context).pushReplacement(
                           PlayScreen.route(level: widget.level),
@@ -303,7 +303,7 @@ class _CampaignClearScreenState extends State<CampaignClearScreen>
                       }),
                       child: Text(
                         'VIEW HUNT LOG',
-                        style: hudLabelStyle(color: GameColors.cyan),
+                        style: hudLabelStyle(color: GameColors.readable(GameColors.cyan)),
                       ),
                     ),
                     TextButton(

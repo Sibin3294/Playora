@@ -17,14 +17,6 @@ class ShellScreen extends StatefulWidget {
 class _ShellScreenState extends State<ShellScreen> {
   int _index = 0;
 
-  static const _pages = [
-    DashboardScreen(),
-    UsersScreen(),
-    SportsRostersScreen(),
-    PuzzlesScreen(),
-    CategoriesScreen(),
-  ];
-
   static const _labels = [
     'Overview',
     'Users',
@@ -32,6 +24,23 @@ class _ShellScreenState extends State<ShellScreen> {
     'Puzzles',
     'Categories',
   ];
+
+  Widget _pageFor(int index) {
+    switch (index) {
+      case 0:
+        return DashboardScreen(onOpenTab: (tab) => setState(() => _index = tab));
+      case 1:
+        return const UsersScreen();
+      case 2:
+        return const SportsRostersScreen();
+      case 3:
+        return const PuzzlesScreen();
+      case 4:
+        return const CategoriesScreen();
+      default:
+        return const SizedBox.shrink();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +161,7 @@ class _ShellScreenState extends State<ShellScreen> {
                       ),
                     ),
                   ),
-                Expanded(child: _pages[_index]),
+                Expanded(child: _pageFor(_index)),
               ],
             ),
           ),

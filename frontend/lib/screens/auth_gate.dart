@@ -56,7 +56,7 @@ class _AuthGateState extends State<AuthGate> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircularProgressIndicator(color: GameColors.cyan),
+                    CircularProgressIndicator(color: GameColors.readable(GameColors.cyan)),
                     const SizedBox(height: 16),
                     Text(
                       'OPENING PLAYORA',

@@ -62,14 +62,14 @@ Future<void> showCategoryRatingDialog(
                         Text(
                           title,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GameColors.text,
                             fontWeight: FontWeight.w900,
                             fontSize: 22,
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           'How was that session? Tap 1–5 stars.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -99,7 +99,7 @@ Future<void> showCategoryRatingDialog(
                         const SizedBox(height: 14),
                         NeonButton(
                           label: selected == 0 ? 'PICK STARS' : 'SUBMIT $selected★',
-                          color: GameColors.gold,
+                          color: GameColors.readable(GameColors.gold),
                           height: 48,
                           onPressed: selected == 0
                               ? null
@@ -156,7 +156,9 @@ class CategoryStarsRow extends StatelessWidget {
             child: Icon(
               _iconFor(i, avg),
               size: 14,
-              color: summary.hasRatings ? GameColors.gold : GameColors.mute,
+              color: summary.hasRatings
+                  ? GameColors.readable(GameColors.gold)
+                  : GameColors.mute,
             ),
           ),
         const SizedBox(width: 6),
@@ -165,7 +167,9 @@ class CategoryStarsRow extends StatelessWidget {
               ? '${avg.toStringAsFixed(1)} avg · ${summary.count}'
               : 'No ratings yet',
           style: TextStyle(
-            color: summary.hasRatings ? accent : GameColors.mute,
+            color: summary.hasRatings
+                ? GameColors.readable(accent)
+                : GameColors.mute,
             fontWeight: FontWeight.w700,
             fontSize: 11,
           ),

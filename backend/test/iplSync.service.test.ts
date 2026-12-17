@@ -47,6 +47,22 @@ describe('inferRoles', () => {
   });
 });
 
+describe('player archetypes file', () => {
+  it('includes curated ratings for Rohit Sharma', () => {
+    const { readFileSync } = require('node:fs') as typeof import('node:fs');
+    const { join } = require('node:path') as typeof import('node:path');
+    const raw = JSON.parse(
+      readFileSync(
+        join(process.cwd(), 'src/catalog/data/ipl_player_archetypes.json'),
+        'utf8',
+      ),
+    ) as Record<string, { batRating: number; roles: string[] }>;
+    assert.equal(raw['rohit sharma'].batRating, 90);
+    assert.ok(raw['rohit sharma'].roles.includes('batter'));
+    assert.ok(raw['jasprit bumrah'].bowlRating >= 90);
+  });
+});
+
 describe('candidateSeasonYears', () => {
   it('prefers the completed season after mid-year, not empty next-year stubs', () => {
     const december = candidateSeasonYears(new Date(Date.UTC(2026, 11, 17)));

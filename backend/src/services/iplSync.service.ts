@@ -1,9 +1,51 @@
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
 import { AppError } from '../errors/AppError';
 import { getIplCatalog } from './catalog.service';
 
 const WIKI_API = 'https://en.wikipedia.org/w/api.php';
 const USER_AGENT =
   'PlayoraAdminBot/1.0 (IPL roster sync; https://playora-api.onrender.com)';
+
+type PlayerArchetype = {
+  name?: string;
+  roles: string[];
+  batRating: number;
+  bowlRating: number;
+  fieldRating: number;
+  isOverseas?: boolean;
+};
+
+let archetypesByName: Map<string, PlayerArchetype> | null = null;
+
+function loadPlayerArchetypes(): Map<string, PlayerArchetype> {
+  if (archetypesByName) return archetypesByName;
+  const candidates = [
+    join(__dirname, '../catalog/data/ipl_player_archetypes.json'),
+    join(process.cwd(), 'src/catalog/data/ipl_player_archetypes.json'),
+    join(process.cwd(), 'dist/catalog/data/ipl_player_archetypes.json'),
+  ];
+  const map = new Map<string, PlayerArchetype>();
+  for (const file of candidates) {
+    if (!existsSync(file)) continue;
+    try {
+      const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<
+        string,
+        PlayerArchetype
+      >;
+      for (const [key, value] of Object.entries(raw)) {
+        if (!value?.roles?.length) continue;
+        map.set(normalizeName(key), value);
+        if (value.name) map.set(normalizeName(value.name), value);
+      }
+      break;
+    } catch {
+      // fall through
+    }
+  }
+  archetypesByName = map;
+  return map;
+}
 
 /** Franchise map → Wikipedia season page title fragment. */
 type Franchise = {
@@ -499,43 +541,45 @@ function mergePlayer(
   existingByName: Map<string, ExistingPlayer>,
   counters: { keptRatings: number; newPlayers: number },
 ): SyncedIplPlayer {
-  // Always re-infer roles from Wikipedia — stale "bowler" flags were common.
-  const roles = inferRoles(raw.bowlStyle, raw.notes, raw.batStyle);
-  const defaults = defaultRatings(roles);
   const existing = existingByName.get(normalizeName(raw.name));
+  const archetype = loadPlayerArchetypes().get(normalizeName(raw.name));
+  const inferredRoles = inferRoles(raw.bowlStyle, raw.notes, raw.batStyle);
+  const roles =
+    archetype?.roles?.length && archetype.roles.length > 0
+      ? archetype.roles.map(String)
+      : inferredRoles;
+  const defaults = archetype
+    ? {
+        batRating: Number(archetype.batRating),
+        bowlRating: Number(archetype.bowlRating),
+        fieldRating: Number(archetype.fieldRating),
+      }
+    : defaultRatings(roles);
+  // Wikipedia nationality/notes win for current-season overseas status.
   const isOverseas = inferOverseas(raw.nationality, raw.notes);
-  const keepRatings = Boolean(existing && sameRoleSet(existing.roles, roles));
 
-  if (existing) {
-    if (keepRatings) counters.keptRatings += 1;
-    else counters.newPlayers += 1;
-    return {
-      id: existing.id || `${teamId}_${slugify(raw.name)}`,
-      name: raw.name,
-      teamId,
-      roles,
-      batRating: keepRatings
-        ? Number(existing.batRating ?? defaults.batRating)
-        : defaults.batRating,
-      bowlRating: keepRatings
-        ? Number(existing.bowlRating ?? defaults.bowlRating)
-        : defaults.bowlRating,
-      fieldRating: keepRatings
-        ? Number(existing.fieldRating ?? defaults.fieldRating)
-        : defaults.fieldRating,
-      isOverseas,
-    };
-  }
+  // Prefer curated archetypes; otherwise keep catalog ratings only if roles match.
+  const keepRatings = Boolean(
+    !archetype && existing && sameRoleSet(existing.roles, roles),
+  );
 
-  counters.newPlayers += 1;
+  if (archetype || keepRatings) counters.keptRatings += 1;
+  else counters.newPlayers += 1;
+
   return {
-    id: `${teamId}_${slugify(raw.name)}`,
+    id: existing?.id || `${teamId}_${slugify(raw.name)}`,
     name: raw.name,
     teamId,
     roles,
-    batRating: defaults.batRating,
-    bowlRating: defaults.bowlRating,
-    fieldRating: defaults.fieldRating,
+    batRating: keepRatings
+      ? Number(existing?.batRating ?? defaults.batRating)
+      : defaults.batRating,
+    bowlRating: keepRatings
+      ? Number(existing?.bowlRating ?? defaults.bowlRating)
+      : defaults.bowlRating,
+    fieldRating: keepRatings
+      ? Number(existing?.fieldRating ?? defaults.fieldRating)
+      : defaults.fieldRating,
     isOverseas,
   };
 }

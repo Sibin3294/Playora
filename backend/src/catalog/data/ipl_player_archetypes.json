@@ -1,0 +1,1537 @@
+{
+  "rohit sharma": {
+    "name": "Rohit Sharma",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 90,
+    "bowlRating": 16,
+    "fieldRating": 78
+  },
+  "ishan kishan": {
+    "name": "Ishan Kishan",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 84,
+    "bowlRating": 5,
+    "fieldRating": 82
+  },
+  "suryakumar yadav": {
+    "name": "Suryakumar Yadav",
+    "roles": [
+      "middleOrder",
+      "batter"
+    ],
+    "batRating": 92,
+    "bowlRating": 8,
+    "fieldRating": 84
+  },
+  "tilak varma": {
+    "name": "Tilak Varma",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 86,
+    "bowlRating": 28,
+    "fieldRating": 80
+  },
+  "hardik pandya": {
+    "name": "Hardik Pandya",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 85,
+    "bowlRating": 78,
+    "fieldRating": 86
+  },
+  "tim david": {
+    "name": "Tim David",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 83,
+    "bowlRating": 12,
+    "fieldRating": 74,
+    "isOverseas": true
+  },
+  "naman dhir": {
+    "name": "Naman Dhir",
+    "roles": [
+      "allRounder",
+      "batter"
+    ],
+    "batRating": 78,
+    "bowlRating": 62,
+    "fieldRating": 80
+  },
+  "jasprit bumrah": {
+    "name": "Jasprit Bumrah",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 22,
+    "bowlRating": 97,
+    "fieldRating": 72
+  },
+  "gerald coetzee": {
+    "name": "Gerald Coetzee",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 28,
+    "bowlRating": 86,
+    "fieldRating": 70,
+    "isOverseas": true
+  },
+  "piyush chawla": {
+    "name": "Piyush Chawla",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 30,
+    "bowlRating": 84,
+    "fieldRating": 68
+  },
+  "luke wood": {
+    "name": "Luke Wood",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 83,
+    "fieldRating": 71,
+    "isOverseas": true
+  },
+  "nehal wadhera": {
+    "name": "Nehal Wadhera",
+    "roles": [
+      "middleOrder",
+      "batter"
+    ],
+    "batRating": 79,
+    "bowlRating": 20,
+    "fieldRating": 76
+  },
+  "shreyas gopal": {
+    "name": "Shreyas Gopal",
+    "roles": [
+      "bowler",
+      "allRounder"
+    ],
+    "batRating": 42,
+    "bowlRating": 80,
+    "fieldRating": 74
+  },
+  "dewald brevis": {
+    "name": "Dewald Brevis",
+    "roles": [
+      "batter",
+      "opener"
+    ],
+    "batRating": 82,
+    "bowlRating": 24,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "ruturaj gaikwad": {
+    "name": "Ruturaj Gaikwad",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 88,
+    "bowlRating": 10,
+    "fieldRating": 82
+  },
+  "rachin ravindra": {
+    "name": "Rachin Ravindra",
+    "roles": [
+      "opener",
+      "allRounder"
+    ],
+    "batRating": 84,
+    "bowlRating": 74,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "ajinkya rahane": {
+    "name": "Ajinkya Rahane",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 82,
+    "bowlRating": 8,
+    "fieldRating": 84
+  },
+  "shivam dube": {
+    "name": "Shivam Dube",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 84,
+    "bowlRating": 64,
+    "fieldRating": 76
+  },
+  "ms dhoni": {
+    "name": "MS Dhoni",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 80,
+    "bowlRating": 5,
+    "fieldRating": 88
+  },
+  "ravindra jadeja": {
+    "name": "Ravindra Jadeja",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 76,
+    "bowlRating": 88,
+    "fieldRating": 95
+  },
+  "sameer rizvi": {
+    "name": "Sameer Rizvi",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 78,
+    "bowlRating": 14,
+    "fieldRating": 74
+  },
+  "deepak chahar": {
+    "name": "Deepak Chahar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 32,
+    "bowlRating": 87,
+    "fieldRating": 72
+  },
+  "matheesha pathirana": {
+    "name": "Matheesha Pathirana",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 91,
+    "fieldRating": 68,
+    "isOverseas": true
+  },
+  "mustafizur rahman": {
+    "name": "Mustafizur Rahman",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 88,
+    "fieldRating": 70,
+    "isOverseas": true
+  },
+  "maheesh theekshana": {
+    "name": "Maheesh Theekshana",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 22,
+    "bowlRating": 85,
+    "fieldRating": 74,
+    "isOverseas": true
+  },
+  "daryl mitchell": {
+    "name": "Daryl Mitchell",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 81,
+    "bowlRating": 72,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "shardul thakur": {
+    "name": "Shardul Thakur",
+    "roles": [
+      "bowler",
+      "allRounder"
+    ],
+    "batRating": 48,
+    "bowlRating": 82,
+    "fieldRating": 76
+  },
+  "devon conway": {
+    "name": "Devon Conway",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 86,
+    "bowlRating": 5,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "virat kohli": {
+    "name": "Virat Kohli",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 95,
+    "bowlRating": 12,
+    "fieldRating": 88
+  },
+  "faf du plessis": {
+    "name": "Faf du Plessis",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 87,
+    "bowlRating": 14,
+    "fieldRating": 84,
+    "isOverseas": true
+  },
+  "will jacks": {
+    "name": "Will Jacks",
+    "roles": [
+      "batter",
+      "allRounder"
+    ],
+    "batRating": 84,
+    "bowlRating": 70,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "rajat patidar": {
+    "name": "Rajat Patidar",
+    "roles": [
+      "middleOrder",
+      "batter"
+    ],
+    "batRating": 85,
+    "bowlRating": 18,
+    "fieldRating": 78
+  },
+  "cameron green": {
+    "name": "Cameron Green",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 82,
+    "bowlRating": 78,
+    "fieldRating": 88,
+    "isOverseas": true
+  },
+  "dinesh karthik": {
+    "name": "Dinesh Karthik",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 80,
+    "bowlRating": 5,
+    "fieldRating": 86
+  },
+  "glenn maxwell": {
+    "name": "Glenn Maxwell",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 86,
+    "bowlRating": 72,
+    "fieldRating": 90,
+    "isOverseas": true
+  },
+  "mohammed siraj": {
+    "name": "Mohammed Siraj",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 89,
+    "fieldRating": 74
+  },
+  "josh hazlewood": {
+    "name": "Josh Hazlewood",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 92,
+    "fieldRating": 72,
+    "isOverseas": true
+  },
+  "yash dayal": {
+    "name": "Yash Dayal",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 84,
+    "fieldRating": 70
+  },
+  "karn sharma": {
+    "name": "Karn Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 28,
+    "bowlRating": 82,
+    "fieldRating": 68
+  },
+  "mahipal lomror": {
+    "name": "Mahipal Lomror",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 78,
+    "bowlRating": 60,
+    "fieldRating": 76
+  },
+  "swapnil singh": {
+    "name": "Swapnil Singh",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 62,
+    "bowlRating": 80,
+    "fieldRating": 74
+  },
+  "anuj rawat": {
+    "name": "Anuj Rawat",
+    "roles": [
+      "wicketKeeper",
+      "opener"
+    ],
+    "batRating": 76,
+    "bowlRating": 5,
+    "fieldRating": 80
+  },
+  "phil salt": {
+    "name": "Phil Salt",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 86,
+    "bowlRating": 5,
+    "fieldRating": 84,
+    "isOverseas": true
+  },
+  "sunil narine": {
+    "name": "Sunil Narine",
+    "roles": [
+      "opener",
+      "allRounder"
+    ],
+    "batRating": 78,
+    "bowlRating": 90,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "shreyas iyer": {
+    "name": "Shreyas Iyer",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 87,
+    "bowlRating": 12,
+    "fieldRating": 82
+  },
+  "venkatesh iyer": {
+    "name": "Venkatesh Iyer",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 82,
+    "bowlRating": 68,
+    "fieldRating": 80
+  },
+  "rinku singh": {
+    "name": "Rinku Singh",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 85,
+    "bowlRating": 16,
+    "fieldRating": 84
+  },
+  "andre russell": {
+    "name": "Andre Russell",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 88,
+    "bowlRating": 80,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "ramandeep singh": {
+    "name": "Ramandeep Singh",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 76,
+    "bowlRating": 66,
+    "fieldRating": 78
+  },
+  "mitchell starc": {
+    "name": "Mitchell Starc",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 30,
+    "bowlRating": 94,
+    "fieldRating": 72,
+    "isOverseas": true
+  },
+  "harshit rana": {
+    "name": "Harshit Rana",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 22,
+    "bowlRating": 85,
+    "fieldRating": 70
+  },
+  "varun chakaravarthy": {
+    "name": "Varun Chakaravarthy",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 89,
+    "fieldRating": 74
+  },
+  "vaibhav arora": {
+    "name": "Vaibhav Arora",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 82,
+    "fieldRating": 68
+  },
+  "nitish rana": {
+    "name": "Nitish Rana",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 81,
+    "bowlRating": 48,
+    "fieldRating": 76
+  },
+  "angkrish raghuvanshi": {
+    "name": "Angkrish Raghuvanshi",
+    "roles": [
+      "batter",
+      "opener"
+    ],
+    "batRating": 79,
+    "bowlRating": 20,
+    "fieldRating": 78
+  },
+  "suyash sharma": {
+    "name": "Suyash Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 83,
+    "fieldRating": 66
+  },
+  "david warner": {
+    "name": "David Warner",
+    "roles": [
+      "opener"
+    ],
+    "batRating": 88,
+    "bowlRating": 12,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "prithvi shaw": {
+    "name": "Prithvi Shaw",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 82,
+    "bowlRating": 10,
+    "fieldRating": 74
+  },
+  "jake fraser mcgurk": {
+    "name": "Jake Fraser-McGurk",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 84,
+    "bowlRating": 14,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "rishabh pant": {
+    "name": "Rishabh Pant",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 87,
+    "bowlRating": 5,
+    "fieldRating": 82
+  },
+  "tristan stubbs": {
+    "name": "Tristan Stubbs",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 83,
+    "bowlRating": 18,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "axar patel": {
+    "name": "Axar Patel",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 74,
+    "bowlRating": 86,
+    "fieldRating": 86
+  },
+  "abishek porel": {
+    "name": "Abishek Porel",
+    "roles": [
+      "wicketKeeper",
+      "opener"
+    ],
+    "batRating": 78,
+    "bowlRating": 5,
+    "fieldRating": 80
+  },
+  "kuldeep yadav": {
+    "name": "Kuldeep Yadav",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 26,
+    "bowlRating": 90,
+    "fieldRating": 70
+  },
+  "mukesh kumar": {
+    "name": "Mukesh Kumar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 84,
+    "fieldRating": 72
+  },
+  "khaleel ahmed": {
+    "name": "Khaleel Ahmed",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 85,
+    "fieldRating": 70
+  },
+  "anrich nortje": {
+    "name": "Anrich Nortje",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 91,
+    "fieldRating": 68,
+    "isOverseas": true
+  },
+  "lalit yadav": {
+    "name": "Lalit Yadav",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 72,
+    "bowlRating": 74,
+    "fieldRating": 78
+  },
+  "harry brook": {
+    "name": "Harry Brook",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 86,
+    "bowlRating": 16,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "ishant sharma": {
+    "name": "Ishant Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 20,
+    "bowlRating": 82,
+    "fieldRating": 70
+  },
+  "yashasvi jaiswal": {
+    "name": "Yashasvi Jaiswal",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 89,
+    "bowlRating": 18,
+    "fieldRating": 80
+  },
+  "jos buttler": {
+    "name": "Jos Buttler",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 91,
+    "bowlRating": 5,
+    "fieldRating": 86,
+    "isOverseas": true
+  },
+  "sanju samson": {
+    "name": "Sanju Samson",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 86,
+    "bowlRating": 5,
+    "fieldRating": 84
+  },
+  "riyan parag": {
+    "name": "Riyan Parag",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 84,
+    "bowlRating": 68,
+    "fieldRating": 80
+  },
+  "shimron hetmyer": {
+    "name": "Shimron Hetmyer",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 83,
+    "bowlRating": 10,
+    "fieldRating": 76,
+    "isOverseas": true
+  },
+  "ravichandran ashwin": {
+    "name": "Ravichandran Ashwin",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 62,
+    "bowlRating": 88,
+    "fieldRating": 82
+  },
+  "rovman powell": {
+    "name": "Rovman Powell",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 82,
+    "bowlRating": 58,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "trent boult": {
+    "name": "Trent Boult",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 28,
+    "bowlRating": 92,
+    "fieldRating": 74,
+    "isOverseas": true
+  },
+  "avesh khan": {
+    "name": "Avesh Khan",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 86,
+    "fieldRating": 72
+  },
+  "yuzvendra chahal": {
+    "name": "Yuzvendra Chahal",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 20,
+    "bowlRating": 90,
+    "fieldRating": 70
+  },
+  "sandeep sharma": {
+    "name": "Sandeep Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 84,
+    "fieldRating": 70
+  },
+  "dhruv jurel": {
+    "name": "Dhruv Jurel",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 80,
+    "bowlRating": 5,
+    "fieldRating": 82
+  },
+  "donovan ferreira": {
+    "name": "Donovan Ferreira",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 78,
+    "bowlRating": 60,
+    "fieldRating": 76,
+    "isOverseas": true
+  },
+  "kuldeep sen": {
+    "name": "Kuldeep Sen",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 82,
+    "fieldRating": 68
+  },
+  "shikhar dhawan": {
+    "name": "Shikhar Dhawan",
+    "roles": [
+      "opener"
+    ],
+    "batRating": 84,
+    "bowlRating": 10,
+    "fieldRating": 76
+  },
+  "jonny bairstow": {
+    "name": "Jonny Bairstow",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 85,
+    "bowlRating": 5,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "prabhsimran singh": {
+    "name": "Prabhsimran Singh",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 82,
+    "bowlRating": 5,
+    "fieldRating": 78
+  },
+  "liam livingstone": {
+    "name": "Liam Livingstone",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 86,
+    "bowlRating": 72,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "jitesh sharma": {
+    "name": "Jitesh Sharma",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 81,
+    "bowlRating": 5,
+    "fieldRating": 82
+  },
+  "sam curran": {
+    "name": "Sam Curran",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 76,
+    "bowlRating": 84,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "shashank singh": {
+    "name": "Shashank Singh",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 80,
+    "bowlRating": 58,
+    "fieldRating": 76
+  },
+  "kagiso rabada": {
+    "name": "Kagiso Rabada",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 24,
+    "bowlRating": 93,
+    "fieldRating": 74,
+    "isOverseas": true
+  },
+  "arshdeep singh": {
+    "name": "Arshdeep Singh",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 88,
+    "fieldRating": 72
+  },
+  "harpreet brar": {
+    "name": "Harpreet Brar",
+    "roles": [
+      "bowler",
+      "allRounder"
+    ],
+    "batRating": 48,
+    "bowlRating": 80,
+    "fieldRating": 78
+  },
+  "rahul chahar": {
+    "name": "Rahul Chahar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 22,
+    "bowlRating": 84,
+    "fieldRating": 70
+  },
+  "ashutosh sharma": {
+    "name": "Ashutosh Sharma",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 79,
+    "bowlRating": 20,
+    "fieldRating": 74
+  },
+  "harshal patel": {
+    "name": "Harshal Patel",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 28,
+    "bowlRating": 86,
+    "fieldRating": 72
+  },
+  "sikandar raza": {
+    "name": "Sikandar Raza",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 78,
+    "bowlRating": 76,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "travis head": {
+    "name": "Travis Head",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 90,
+    "bowlRating": 30,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "abhishek sharma": {
+    "name": "Abhishek Sharma",
+    "roles": [
+      "opener",
+      "allRounder"
+    ],
+    "batRating": 86,
+    "bowlRating": 68,
+    "fieldRating": 80
+  },
+  "heinrich klaasen": {
+    "name": "Heinrich Klaasen",
+    "roles": [
+      "wicketKeeper",
+      "middleOrder"
+    ],
+    "batRating": 90,
+    "bowlRating": 5,
+    "fieldRating": 84,
+    "isOverseas": true
+  },
+  "aiden markram": {
+    "name": "Aiden Markram",
+    "roles": [
+      "batter",
+      "allRounder"
+    ],
+    "batRating": 84,
+    "bowlRating": 70,
+    "fieldRating": 86,
+    "isOverseas": true
+  },
+  "nitish kumar reddy": {
+    "name": "Nitish Kumar Reddy",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 80,
+    "bowlRating": 76,
+    "fieldRating": 82
+  },
+  "abdul samad": {
+    "name": "Abdul Samad",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 78,
+    "bowlRating": 24,
+    "fieldRating": 76
+  },
+  "shahbaz ahmed": {
+    "name": "Shahbaz Ahmed",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 68,
+    "bowlRating": 78,
+    "fieldRating": 80
+  },
+  "pat cummins": {
+    "name": "Pat Cummins",
+    "roles": [
+      "bowler",
+      "allRounder"
+    ],
+    "batRating": 48,
+    "bowlRating": 94,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "bhuvneshwar kumar": {
+    "name": "Bhuvneshwar Kumar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 28,
+    "bowlRating": 88,
+    "fieldRating": 74
+  },
+  "t natarajan": {
+    "name": "T Natarajan",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 87,
+    "fieldRating": 70
+  },
+  "mayank markande": {
+    "name": "Mayank Markande",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 20,
+    "bowlRating": 82,
+    "fieldRating": 68
+  },
+  "jaydev unadkat": {
+    "name": "Jaydev Unadkat",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 24,
+    "bowlRating": 83,
+    "fieldRating": 72
+  },
+  "rahul tripathi": {
+    "name": "Rahul Tripathi",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 81,
+    "bowlRating": 16,
+    "fieldRating": 80
+  },
+  "washington sundar": {
+    "name": "Washington Sundar",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 70,
+    "bowlRating": 82,
+    "fieldRating": 84
+  },
+  "kl rahul": {
+    "name": "KL Rahul",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 88,
+    "bowlRating": 5,
+    "fieldRating": 84
+  },
+  "quinton de kock": {
+    "name": "Quinton de Kock",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 87,
+    "bowlRating": 5,
+    "fieldRating": 82,
+    "isOverseas": true
+  },
+  "marcus stoinis": {
+    "name": "Marcus Stoinis",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 84,
+    "bowlRating": 74,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "nicholas pooran": {
+    "name": "Nicholas Pooran",
+    "roles": [
+      "middleOrder",
+      "wicketKeeper"
+    ],
+    "batRating": 88,
+    "bowlRating": 8,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "deepak hooda": {
+    "name": "Deepak Hooda",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 78,
+    "bowlRating": 62,
+    "fieldRating": 82
+  },
+  "ayush badoni": {
+    "name": "Ayush Badoni",
+    "roles": [
+      "middleOrder",
+      "allRounder"
+    ],
+    "batRating": 80,
+    "bowlRating": 58,
+    "fieldRating": 80
+  },
+  "krunal pandya": {
+    "name": "Krunal Pandya",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 72,
+    "bowlRating": 80,
+    "fieldRating": 82
+  },
+  "mohsin khan": {
+    "name": "Mohsin Khan",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 85,
+    "fieldRating": 72
+  },
+  "naveen ul haq": {
+    "name": "Naveen-ul-Haq",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 86,
+    "fieldRating": 70,
+    "isOverseas": true
+  },
+  "ravi bishnoi": {
+    "name": "Ravi Bishnoi",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 20,
+    "bowlRating": 88,
+    "fieldRating": 74
+  },
+  "yash thakur": {
+    "name": "Yash Thakur",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 83,
+    "fieldRating": 68
+  },
+  "devdutt padikkal": {
+    "name": "Devdutt Padikkal",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 82,
+    "bowlRating": 12,
+    "fieldRating": 78
+  },
+  "ashton turner": {
+    "name": "Ashton Turner",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 79,
+    "bowlRating": 28,
+    "fieldRating": 76,
+    "isOverseas": true
+  },
+  "matt henry": {
+    "name": "Matt Henry",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 26,
+    "bowlRating": 87,
+    "fieldRating": 74,
+    "isOverseas": true
+  },
+  "shubman gill": {
+    "name": "Shubman Gill",
+    "roles": [
+      "opener",
+      "batter"
+    ],
+    "batRating": 90,
+    "bowlRating": 12,
+    "fieldRating": 84
+  },
+  "wriddhiman saha": {
+    "name": "Wriddhiman Saha",
+    "roles": [
+      "opener",
+      "wicketKeeper"
+    ],
+    "batRating": 78,
+    "bowlRating": 5,
+    "fieldRating": 86
+  },
+  "sai sudharsan": {
+    "name": "Sai Sudharsan",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 85,
+    "bowlRating": 16,
+    "fieldRating": 80
+  },
+  "david miller": {
+    "name": "David Miller",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 84,
+    "bowlRating": 10,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "rahul tewatia": {
+    "name": "Rahul Tewatia",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 76,
+    "bowlRating": 74,
+    "fieldRating": 80
+  },
+  "vijay shankar": {
+    "name": "Vijay Shankar",
+    "roles": [
+      "allRounder",
+      "middleOrder"
+    ],
+    "batRating": 74,
+    "bowlRating": 70,
+    "fieldRating": 82
+  },
+  "azmatullah omarzai": {
+    "name": "Azmatullah Omarzai",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 72,
+    "bowlRating": 82,
+    "fieldRating": 78,
+    "isOverseas": true
+  },
+  "mohammed shami": {
+    "name": "Mohammed Shami",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 24,
+    "bowlRating": 92,
+    "fieldRating": 74
+  },
+  "rashid khan": {
+    "name": "Rashid Khan",
+    "roles": [
+      "bowler",
+      "allRounder"
+    ],
+    "batRating": 58,
+    "bowlRating": 95,
+    "fieldRating": 86,
+    "isOverseas": true
+  },
+  "mohit sharma": {
+    "name": "Mohit Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 86,
+    "fieldRating": 72
+  },
+  "noor ahmad": {
+    "name": "Noor Ahmad",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 87,
+    "fieldRating": 70,
+    "isOverseas": true
+  },
+  "kane williamson": {
+    "name": "Kane Williamson",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 86,
+    "bowlRating": 28,
+    "fieldRating": 84,
+    "isOverseas": true
+  },
+  "spencer johnson": {
+    "name": "Spencer Johnson",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 84,
+    "fieldRating": 68,
+    "isOverseas": true
+  },
+  "shahrukh khan": {
+    "name": "Shahrukh Khan",
+    "roles": [
+      "middleOrder"
+    ],
+    "batRating": 80,
+    "bowlRating": 22,
+    "fieldRating": 76
+  },
+  "ryan rickelton": {
+    "name": "Ryan Rickelton",
+    "roles": [
+      "wicketKeeper",
+      "opener",
+      "batter"
+    ],
+    "batRating": 86,
+    "bowlRating": 5,
+    "fieldRating": 84,
+    "isOverseas": true
+  },
+  "corbin bosch": {
+    "name": "Corbin Bosch",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 62,
+    "bowlRating": 82,
+    "fieldRating": 76,
+    "isOverseas": true
+  },
+  "allah ghazanfar": {
+    "name": "Allah Ghazanfar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 86,
+    "fieldRating": 70,
+    "isOverseas": true
+  },
+  "mitchell santner": {
+    "name": "Mitchell Santner",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 64,
+    "bowlRating": 84,
+    "fieldRating": 80,
+    "isOverseas": true
+  },
+  "sherfane rutherford": {
+    "name": "Sherfane Rutherford",
+    "roles": [
+      "middleOrder",
+      "batter"
+    ],
+    "batRating": 82,
+    "bowlRating": 28,
+    "fieldRating": 76,
+    "isOverseas": true
+  },
+  "ashwani kumar": {
+    "name": "Ashwani Kumar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 16,
+    "bowlRating": 82,
+    "fieldRating": 70
+  },
+  "robin minz": {
+    "name": "Robin Minz",
+    "roles": [
+      "wicketKeeper",
+      "batter",
+      "opener"
+    ],
+    "batRating": 76,
+    "bowlRating": 5,
+    "fieldRating": 80
+  },
+  "raghu sharma": {
+    "name": "Raghu Sharma",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 80,
+    "fieldRating": 68
+  },
+  "mohammad izhar": {
+    "name": "Mohammad Izhar",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 14,
+    "bowlRating": 80,
+    "fieldRating": 68
+  },
+  "danish malewar": {
+    "name": "Danish Malewar",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 74,
+    "bowlRating": 18,
+    "fieldRating": 72
+  },
+  "mayank rawat": {
+    "name": "Mayank Rawat",
+    "roles": [
+      "batter",
+      "middleOrder"
+    ],
+    "batRating": 72,
+    "bowlRating": 16,
+    "fieldRating": 72
+  },
+  "atharva ankolekar": {
+    "name": "Atharva Ankolekar",
+    "roles": [
+      "allRounder",
+      "bowler"
+    ],
+    "batRating": 58,
+    "bowlRating": 78,
+    "fieldRating": 74
+  },
+  "krish bhagat": {
+    "name": "Krish Bhagat",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 78,
+    "fieldRating": 68
+  },
+  "varun chakravarthy": {
+    "name": "Varun Chakravarthy",
+    "roles": [
+      "bowler"
+    ],
+    "batRating": 18,
+    "bowlRating": 89,
+    "fieldRating": 74
+  }
+}

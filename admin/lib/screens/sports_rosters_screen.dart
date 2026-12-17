@@ -599,60 +599,56 @@ class _SportsRostersScreenState extends State<SportsRostersScreen>
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Expanded(
-                child: Text(
-                  'Sports rosters',
-                  style: TextStyle(
-                    color: AdminColors.text,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w900,
+              const Text(
+                'Sports rosters',
+                style: TextStyle(
+                  color: AdminColors.text,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton.icon(
+                    onPressed: _loading ? null : () => _editTeam(),
+                    icon: const Icon(Icons.add_rounded),
+                    label: const Text('Add team'),
                   ),
-                ),
-              ),
-              TextButton.icon(
-                onPressed: _loading ? null : () => _editTeam(),
-                icon: const Icon(Icons.add_rounded),
-                label: const Text('Add team'),
-              ),
-              const SizedBox(width: 8),
-              if (_tabs.index == 0) ...[
-                OutlinedButton.icon(
-                  onPressed: _loading || _saving || _syncing
-                      ? null
-                      : _syncNationalFromWikipedia,
-                  icon: _syncing
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.sync_rounded),
-                  label: Text(_syncing ? 'Syncing…' : 'Sync Wikipedia'),
-                ),
-                const SizedBox(width: 8),
-              ],
-              if (_tabs.index == 1) ...[
-                OutlinedButton.icon(
-                  onPressed: _loading || _saving || _syncing
-                      ? null
-                      : _syncIplFromWikipedia,
-                  icon: _syncing
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.sync_rounded),
-                  label: Text(_syncing ? 'Syncing…' : 'Sync Wikipedia'),
-                ),
-                const SizedBox(width: 8),
-              ],
-              FilledButton.icon(
-                onPressed: _loading || _saving || _syncing ? null : _publish,
-                icon: const Icon(Icons.publish_rounded),
-                label: Text(_saving ? 'Publishing…' : 'Publish'),
+                  OutlinedButton.icon(
+                    onPressed: _loading || _saving || _syncing
+                        ? null
+                        : (_tabs.index == 0
+                            ? _syncNationalFromWikipedia
+                            : _syncIplFromWikipedia),
+                    icon: _syncing
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.sync_rounded),
+                    label: Text(
+                      _syncing
+                          ? 'Syncing…'
+                          : (_tabs.index == 0
+                              ? 'Sync National'
+                              : 'Sync IPL'),
+                    ),
+                  ),
+                  FilledButton.icon(
+                    onPressed:
+                        _loading || _saving || _syncing ? null : _publish,
+                    icon: const Icon(Icons.publish_rounded),
+                    label: Text(_saving ? 'Publishing…' : 'Publish'),
+                  ),
+                ],
               ),
             ],
           ),

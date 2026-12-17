@@ -158,28 +158,67 @@ function slugify(name: string): string {
   return normalizeName(name).replace(/\s+/g, '_');
 }
 
-function inferRoles(bowlStyle: string, notes: string): string[] {
+function cleanStyle(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/—|–/g, ' ')
+    .replace(/\bn\/?a\b/g, ' ')
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isEmptyStyle(value: string): boolean {
+  return !value || value === '-' || value === '–';
+}
+
+/**
+ * Wikipedia lists a bowling style for most batters (e.g. Rohit "off break").
+ * Do not treat part-time spin as a specialist bowling role.
+ */
+export function inferRoles(
+  bowlStyle: string,
+  notes: string,
+  batStyle = '',
+): string[] {
   const notesLower = notes.toLowerCase();
-  if (/wicket|keeper/.test(notesLower)) {
-    return ['wicketKeeper', 'batter'];
+  if (/wicket|keeper|\bwk\b/.test(notesLower)) {
+    return ['wicketKeeper', 'batter', 'opener'];
   }
   if (/all[\s-]?round/.test(notesLower)) {
     return ['allRounder', 'middleOrder'];
   }
 
-  const bowl = bowlStyle.toLowerCase().replace(/—/g, '').trim();
-  const hasBowl =
-    bowl.length > 0 &&
-    !/^n\/?a$/.test(bowl) &&
-    bowl !== '-' &&
-    bowl !== '–';
+  const bowl = cleanStyle(bowlStyle);
+  const bat = cleanStyle(batStyle);
+  const noBowl = isEmptyStyle(bowl);
+  const partTimeSpin =
+    /off\s*break|leg\s*break|legbreak|offbreak/.test(bowl) &&
+    !/fast|medium|pace|seam/.test(bowl);
+  const specialistSpin =
+    /orthodox|unorthodox|wrist|chinaman|googly/.test(bowl) && !partTimeSpin;
+  const pace = /fast|medium|pace|seam/.test(bowl);
+  const fullCaptain =
+    /\bcaptain\b/.test(notesLower) &&
+    !/stand[\s-]?in|acting|vice[\s-]?captain/.test(notesLower);
 
-  if (!hasBowl) {
-    return ['batter', 'middleOrder'];
+  if (noBowl) {
+    return bat
+      ? ['batter', 'opener', 'middleOrder']
+      : ['batter', 'middleOrder'];
   }
 
-  if (/medium|fast|pace|break|spin|orthodox|unorthodox|leg|off|seam/.test(bowl)) {
-    // Pace/spin listed → treat as bowling specialist by default.
+  // Part-time spin listed on batting stars (Rohit, Kohli, etc.).
+  if (partTimeSpin) {
+    return ['batter', 'opener', 'middleOrder'];
+  }
+
+  // Franchise captains with a pace skill are usually batting all-rounders.
+  if (fullCaptain && pace) {
+    return ['allRounder', 'middleOrder'];
+  }
+
+  if (specialistSpin || pace) {
     return ['bowler'];
   }
 
@@ -323,13 +362,16 @@ function findSquadSectionIndex(
   return fuzzy?.index ?? null;
 }
 
-/** Exported for unit tests. */
-export function parseSquadHtml(html: string): Array<{
+type ParsedSquadPlayer = {
   name: string;
   nationality: string;
+  batStyle: string;
   bowlStyle: string;
   notes: string;
-}> {
+};
+
+/** Exported for unit tests. */
+export function parseSquadHtml(html: string): ParsedSquadPlayer[] {
   const tableMatch = html.match(
     /<table[^>]*class="[^"]*wikitable[^"]*"[^>]*>([\s\S]*?)<\/table>/i,
   );
@@ -344,17 +386,13 @@ export function parseSquadHtml(html: string): Array<{
 
   const nameIdx = headerCells.findIndex((h) => h.includes('name'));
   const natIdx = headerCells.findIndex((h) => h.includes('national'));
+  const batIdx = headerCells.findIndex((h) => h.includes('batting'));
   const bowlIdx = headerCells.findIndex((h) => h.includes('bowling'));
   const notesIdx = headerCells.findIndex((h) => h.includes('note'));
 
   if (nameIdx < 0) return [];
 
-  const players: Array<{
-    name: string;
-    nationality: string;
-    bowlStyle: string;
-    notes: string;
-  }> = [];
+  const players: ParsedSquadPlayer[] = [];
 
   for (const row of rows.slice(1)) {
     const cells = [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(
@@ -369,6 +407,7 @@ export function parseSquadHtml(html: string): Array<{
     players.push({
       name: name.replace(/\s*†\s*$/, '').trim(),
       nationality: natIdx >= 0 ? cells[natIdx] ?? '' : '',
+      batStyle: batIdx >= 0 ? cells[batIdx] ?? '' : '',
       bowlStyle: bowlIdx >= 0 ? cells[bowlIdx] ?? '' : '',
       notes,
     });
@@ -380,12 +419,7 @@ export function parseSquadHtml(html: string): Array<{
 async function fetchFranchiseSquad(
   year: number,
   franchise: Franchise,
-): Promise<Array<{
-  name: string;
-  nationality: string;
-  bowlStyle: string;
-  notes: string;
-}>> {
+): Promise<ParsedSquadPlayer[]> {
   const titleCandidates = [
     franchise.wikiTitle,
     ...(franchise.wikiTitleFallbacks ?? []),
@@ -452,36 +486,43 @@ export function inferOverseas(nationality: string, notes: string): boolean {
   return true;
 }
 
+function sameRoleSet(a: unknown, b: string[]): boolean {
+  if (!Array.isArray(a) || a.length === 0) return false;
+  const left = [...a.map(String)].sort().join('|');
+  const right = [...b].sort().join('|');
+  return left === right;
+}
+
 function mergePlayer(
   teamId: string,
-  raw: {
-    name: string;
-    nationality: string;
-    bowlStyle: string;
-    notes: string;
-  },
+  raw: ParsedSquadPlayer,
   existingByName: Map<string, ExistingPlayer>,
   counters: { keptRatings: number; newPlayers: number },
 ): SyncedIplPlayer {
-  const roles = inferRoles(raw.bowlStyle, raw.notes);
+  // Always re-infer roles from Wikipedia — stale "bowler" flags were common.
+  const roles = inferRoles(raw.bowlStyle, raw.notes, raw.batStyle);
   const defaults = defaultRatings(roles);
   const existing = existingByName.get(normalizeName(raw.name));
-  // Always refresh overseas from Wikipedia — old catalog flags were often wrong.
   const isOverseas = inferOverseas(raw.nationality, raw.notes);
+  const keepRatings = Boolean(existing && sameRoleSet(existing.roles, roles));
 
   if (existing) {
-    counters.keptRatings += 1;
+    if (keepRatings) counters.keptRatings += 1;
+    else counters.newPlayers += 1;
     return {
       id: existing.id || `${teamId}_${slugify(raw.name)}`,
       name: raw.name,
       teamId,
-      roles:
-        Array.isArray(existing.roles) && existing.roles.length > 0
-          ? existing.roles.map(String)
-          : roles,
-      batRating: Number(existing.batRating ?? defaults.batRating),
-      bowlRating: Number(existing.bowlRating ?? defaults.bowlRating),
-      fieldRating: Number(existing.fieldRating ?? defaults.fieldRating),
+      roles,
+      batRating: keepRatings
+        ? Number(existing.batRating ?? defaults.batRating)
+        : defaults.batRating,
+      bowlRating: keepRatings
+        ? Number(existing.bowlRating ?? defaults.bowlRating)
+        : defaults.bowlRating,
+      fieldRating: keepRatings
+        ? Number(existing.fieldRating ?? defaults.fieldRating)
+        : defaults.fieldRating,
       isOverseas,
     };
   }
